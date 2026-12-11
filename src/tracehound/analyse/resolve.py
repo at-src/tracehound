@@ -3,19 +3,18 @@
 A credit (``credit`` or ``first_credit``) is a CITES relationship from a
 document to the credited Source, with the indexes of the crediting sentences.
 For each crediting sentence that carries a claim, the credit is resolved to
-the earliest counted document of the credited source that carries the same
+the unique eligible counted document of the credited source that carries the same
 claim and is dated no later than the citing document (by ``published_at``,
 else the date; a citing document known only by date counts as the end of
-that day, a target known only by date as its start; ties go to the smaller
-id). When a sentence carries several claims, the earliest target across them
-wins. No model is used.
+that day, a target known only by date as its start). When a sentence carries
+several claims, the union of candidates must identify one document.
 
 Resolved sentences move to a CITES relationship to that document with
 resolution ``claim_date``, the credited source, the source credit's evidence
 and ``later`` false; the source credit keeps the sentences left unresolved
-and is removed when none remain. Both writes run in one transaction. Because
-resolved sentences leave the source credit, running ``resolve`` again finds
-nothing new and the graph stays the same.
+and is removed when none remain. Earlier inferences are restored to their original outlet before reassessment,
+so an additional qualifying article can make a previously unique match ambiguous.
+Restoration and resolution share one transaction.
 
 After credit resolution the stage writes the ``[[statements]]`` entries as
 Statement nodes and replaces their MENTIONS relationships, removing the
@@ -49,24 +48,18 @@ class ResolutionStats:
 
 def resolution_rows(candidates: Sequence[dict[str, Any]]) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
     """The ``resolve_credits`` and ``trim_source_credits`` rows for the ``credit_candidates`` rows."""
-    # (from_id, source, kind) -> sentence index -> (to_ts, to_id) of the earliest target, or None.
-    credits: dict[tuple[str, str, str], dict[int, tuple[str, str] | None]] = defaultdict(dict)
+    credits: dict[tuple[str, str, str], dict[int, set[str]]] = defaultdict(dict)
     for row in candidates:
         edge = (row["from_id"], row["source"], row["kind"])
-        si = int(row["sentence_index"])
-        best = credits[edge].get(si)
-        if row.get("to_id") is not None:
-            option = (str(row.get("to_ts") or ""), str(row["to_id"]))
-            if best is None or option < best:
-                best = option
-        credits[edge][si] = best
+        choices = credits[edge].setdefault(int(row["sentence_index"]), set())
+        choices.update(candidate for candidate in row["candidate_ids"] if candidate is not None)
     resolved: dict[tuple[str, str, str], dict[str, Any]] = {}
     trims: list[dict[str, Any]] = []
     for (from_id, source, kind), sentences in sorted(credits.items()):
-        hits = {si: t for si, t in sentences.items() if t is not None}
+        hits = {si: next(iter(options)) for si, options in sentences.items() if len(options) == 1}
         if not hits:
             continue
-        for si, (_, to_id) in sorted(hits.items()):
+        for si, to_id in sorted(hits.items()):
             row = resolved.setdefault((from_id, to_id, kind), {"from_id": from_id, "to_id": to_id, "kind": kind,
                                                                "credited_source": source, "sentence_indexes": []})
             if si not in row["sentence_indexes"]:
@@ -84,10 +77,12 @@ def resolve_credits(store: GraphStore, ids: Sequence[str] | None = None) -> Reso
 
     Writes ``credits_resolved`` and ``credits_unresolved`` on the latest Run node.
     """
-    candidates = store.read("credit_candidates", {"ids": list(ids) if ids is not None else None})
-    rows, trims = resolution_rows(candidates)
-    if rows:
-        with store.transaction():
+    scope = {"ids": list(ids) if ids is not None else None}
+    with store.transaction():
+        store.run("restore_credit_evidence", scope)
+        candidates = store.read("credit_candidates", scope)
+        rows, trims = resolution_rows(candidates)
+        if rows:
             store.write("resolve_credits", rows)
             store.write("trim_source_credits", trims)
     counts = store.read("credit_counts")
@@ -135,7 +130,7 @@ def _configure_resolve(parser: argparse.ArgumentParser) -> None:
     parser.add_argument("run", help="run name")
 
 
-register(Command(name="resolve", help="resolve source credits to the earliest document carrying the same claim",
+register(Command(name="resolve", help="resolve source credits to the unique eligible document carrying the same claim",
                  configure=_configure_resolve, handler=_resolve_handler))
 
 

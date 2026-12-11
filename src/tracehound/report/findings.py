@@ -453,7 +453,10 @@ def choose_findings(sections: Mapping[str, Any], run: Mapping[str, Any], rules: 
         for row in _select(part.get("rows") or [], rule.select, part):
             if len(out) >= limit:
                 break
-            finding = _finding(rule, part, row, min_base, nouns, names, clause, text)
+            row_names = names
+            if rule.key == "most_cited" and row.get("source_class") == "external domain":
+                row_names = {**names, "source_noun": "external domain"}
+            finding = _finding(rule, part, row, min_base, nouns, row_names, clause, text)
             if finding is not None:
                 out.append(finding)
     return out

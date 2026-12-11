@@ -77,7 +77,7 @@ def test_adapter_is_registered_and_passes_checks():
     assert check_adapter(NEWS) == []
     assert isinstance(get_adapter("news"), NewsAdapter)
     assert {"tone", "language", "citations"} <= NEWS.analyses
-    assert [t.name for t in NEWS.document_types if not t.counted] == ["primary"]
+    assert [t.name for t in NEWS.document_types if not t.counted] == ["linked_page", "primary"]
     assert NEWS.check_settings({}) == [] and NEWS.check_settings({"x": 1})[0].startswith("x:")
 
 

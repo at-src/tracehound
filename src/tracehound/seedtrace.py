@@ -29,12 +29,14 @@ from __future__ import annotations
 
 import argparse
 import datetime
+import hashlib
+import re
 import shutil
 import tempfile
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
-from urllib.parse import urlsplit
+from urllib.parse import unquote, urlsplit
 
 from tracehound.cli import CommandResult, Context
 from tracehound.errors import UsageError
@@ -69,6 +71,22 @@ def is_seed_url(value: str) -> bool:
 def today() -> datetime.date:
     """Today in UTC."""
     return datetime.datetime.now(datetime.timezone.utc).date()
+
+
+def record_seed(url: str) -> tuple[str, str] | None:
+    """Recognize canonical scholarly records and CourtListener opinion URLs."""
+    parsed = urlsplit(url)
+    host = (parsed.hostname or "").lower().removeprefix("www.")
+    path = unquote(parsed.path).strip("/")
+    if host in {"doi.org", "dx.doi.org"} and re.fullmatch(r"10\.\d{4,9}/\S+", path):
+        return "papers", "doi:" + path
+    if host == "arxiv.org" and (paper := re.fullmatch(r"(?:abs|pdf|html)/(\d{4}\.\d{4,5})(?:v\d+)?(?:\.pdf)?", path)):
+        return "papers", "arxiv:" + paper[1]
+    if host == "openalex.org" and re.fullmatch(r"W\d+", path):
+        return "papers", "openalex:" + path
+    if host == "courtlistener.com" and (opinion := re.fullmatch(r"opinion/(\d+)(?:/[^/]+)?", path)):
+        return "courts", "cluster:" + opinion[1]
+    return None
 
 
 def seed_fetcher(cache_dir: Path) -> Any:
@@ -169,12 +187,24 @@ def trace_url(args: argparse.Namespace, ctx: Context) -> CommandResult:
         check_run_name(args.name)
     keywords = [k.strip() for k in (args.keyword or []) if k.strip()]
     prefilter = args.prefilter is not False
+    record = record_seed(url)
+    if record and (keywords or args.prefilter is not None):
+        raise UsageError("Headline prefilter and keyword options apply to news URLs.", code="usage.arguments")
     with tempfile.TemporaryDirectory(prefix="tracehound-seed-") as cache:
-        seed = read_seed(url, seed_fetcher(Path(cache)))
+        if record:
+            adapter, identifier = record
+            seed = SeedPage(url, url, args.subject or identifier, None)
+            start = start or datetime.date(1000, 1, 1)
+            digest = hashlib.sha256(identifier.encode()).hexdigest()[:10]
+            default_name = f"{adapter}-{digest}"
+        else:
+            adapter = "news"
+            seed = read_seed(url, seed_fetcher(Path(cache)))
         if seed.date is None and start is None:
             raise UsageError("seed has no date; give --start", code="usage.seed", field="start")
-        name = check_run_name(args.name if args.name is not None else derive_name(seed.canonical_url or url,
-                                                                                   seed.date or start))
+        if not record:
+            default_name = derive_name(seed.canonical_url or url, seed.date or start)
+        name = check_run_name(args.name if args.name is not None else default_name)
         run_dir = Path(ctx.runs_dir) / name
         if run_dir.exists():
             raise UsageError(f"run {name!r} already exists in {str(ctx.runs_dir)!r}; give another name with --name "
@@ -183,9 +213,11 @@ def trace_url(args: argparse.Namespace, ctx: Context) -> CommandResult:
             start = seed.date - datetime.timedelta(days=WINDOW_DAYS_BEFORE)
         subject = args.subject if args.subject is not None else trim_words(seed.headline)
         init_args = argparse.Namespace(
-            run=name, from_config=None, adapter="news", topic=seed.headline, subject=subject,
-            alias=list(args.alias or []), start=start.isoformat(), end=end.isoformat(), event=None, sources=[],
-            seed=[url], link_list=None, archive_fallback=False, sources_dir=ctx.sources_dir,
+            run=name, from_config=None, adapter=adapter, topic=seed.headline, subject=subject,
+            alias=list(args.alias or []), start=start.isoformat(), end=end.isoformat(), event=None,
+            sources={"papers": ["openalex"], "courts": ["courtlistener"]}.get(adapter, []),
+            seed=[] if record else [url], record_seed=record[1] if record else None,
+            link_list=None, archive_fallback=False, sources_dir=ctx.sources_dir,
             keywords_any=keywords, listing_prefilter=prefilter)
         init = _init_handler(init_args, ctx)
         args.run = name
@@ -197,10 +229,11 @@ def trace_url(args: argparse.Namespace, ctx: Context) -> CommandResult:
                                   archive_fallback=False)
     outcome = run_handler(run_args, ctx)
     skipped = prefilter_counts(run_dir)
-    info = {"name": name, "topic": seed.headline, "subject": subject, "aliases": list(args.alias or []),
+    info = {"name": name, "adapter": adapter, "topic": seed.headline, "subject": subject, "aliases": list(args.alias or []),
             "keywords": keywords, "listing_prefilter": prefilter,
             "window": {"start": start.isoformat(), "end": end.isoformat()},
-            "seed": {"url": url, "canonical_url": seed.canonical_url, "headline": seed.headline,
+            "seed": {"url": url, "canonical_url": seed.canonical_url, "headline": None if record else seed.headline,
+                     "identifier": record[1] if record else None,
                      "date": seed.date.isoformat() if seed.date is not None else None},
             "init": init.result, "skipped_prefilter": skipped}
     lines = [f"created run {name} from {url}", f"  topic: {seed.headline}", f"  subject: {subject}",
@@ -216,7 +249,7 @@ def trace_url(args: argparse.Namespace, ctx: Context) -> CommandResult:
 
 def add_seed_options(parser: argparse.ArgumentParser) -> None:
     """The options of ``trace <url>``."""
-    group = parser.add_argument_group("trace <url> (start a news trace from one link)")
+    group = parser.add_argument_group("trace <url> (news, DOI, arXiv, OpenAlex or CourtListener opinion)")
     group.add_argument("--name", default=None, help="run name (default: <domain>-<page date>)")
     group.add_argument("--subject", default=None, help="the subject's name (default: the headline, at most "
                                                        f"{SUBJECT_WORDS} words)")

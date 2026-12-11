@@ -383,6 +383,12 @@ def _reach(section: Mapping[str, Any], w: Words) -> list[Row]:
                                     w.say("reach_direct", direct=_cap(w.share(row.get("direct"), row.get("others"),
                                                                               qualifier="other")))],
                              docs=[{k: row.get(k) for k in ("id", "headline", "source", "date")}]))
+    pages = part_rows(section, "linked_pages") or []
+    for kind, heading in (("primary document", "Primary documents cited"), ("linked page", "Other pages cited")):
+        entries = [row for row in pages if row["record_class"] == kind]
+        if entries:
+            out.append(block(heading, [w.say("cited_by", name=r.get("headline") or r.get("url") or r["id"],
+                                            citing=w.share(r["citing"], r["base"])) for r in entries]))
     claim = part_rows(section, "claim_reach")
     if claim:
         out.append(block(w.heading("claim_reach"), [], table=table(
@@ -429,9 +435,12 @@ def _ranking(report: Mapping[str, Any], section: Mapping[str, Any], w: Words) ->
                          table=table(cols, part="source_ranking", present=rows[0] if rows else None)))
     share = part_rows(section, "source_citation_share")
     if share:
-        out.append(block(w.heading("citation_share"),
-                         [w.say("cited_by", name=r.get("name") or r.get("key"),
-                                citing=w.share(r.get("citing"), r.get("counted"))) for r in share]))
+        groups = [(w.heading("citation_share"), [r for r in share if r.get("source_class") != "external domain"]),
+                  ("External domains cited", [r for r in share if r.get("source_class") == "external domain"])]
+        for heading, members in groups:
+            if members:
+                out.append(block(heading, [w.say("cited_by", name=r.get("name") or r.get("key"),
+                                                citing=w.share(r.get("citing"), r.get("counted"))) for r in members]))
     sens = section.get("sensitivity") or {}
     pagerank = {**((report.get("limits") or {}).get("pagerank") or {}), **{k: sens[k] for k in sens
                                                                           if k in ("variants", "lowest")}}
@@ -944,6 +953,31 @@ def view_limits(view: Mapping[str, Any]) -> list[str]:
     return []
 
 
+def evidence_sentences(graph: Mapping[str, Any], texts: Mapping[str, str], domain: str,
+                       word_limit: int | None = None) -> dict[str, dict[int, str]]:
+    """Collect only cited sentence positions, using the news adapter's headline-at-zero convention."""
+    from tracehound.analyse.sentences import split_sentences
+    from tracehound.collect.excerpts import trim_words
+
+    if domain != "news":
+        return {}
+    indexes: dict[str, set[int]] = {}
+    for edge in graph.get("relationships", []):
+        if edge["type"] == "CITES":
+            indexes.setdefault(edge["from_key"], set()).update(edge["properties"].get("sentence_indexes") or [])
+    out = {}
+    for node in graph.get("nodes", []):
+        doc = node["properties"]
+        key = doc.get("id")
+        if node["label"] != "Document" or not indexes.get(key):
+            continue
+        sentences = (doc.get("headline") or "", *split_sentences(texts.get(key, "")))
+        quotes = {i: sentences[i] for i in sorted(indexes[key]) if 0 <= i < len(sentences) and sentences[i]}
+        if quotes:
+            out[key] = {i: trim_words(v, word_limit) if word_limit else v for i, v in quotes.items()}
+    return out
+
+
 def build_site(report: Mapping[str, Any], texts: Mapping[str, str], out_dir: Path, *,
                text: Mapping[str, Any] | None = None, min_n: int | None = None,
                template: Path | None = None, graph: Mapping[str, Any] | None = None) -> BuiltSite:
@@ -999,6 +1033,9 @@ def build_site(report: Mapping[str, Any], texts: Mapping[str, str], out_dir: Pat
     payload["data"]["meta"]["limits"] = view_limits(view)
     _write(out_dir / SITE_DATA_FILE, f"window.TRACEHOUND_SITE = {js_json(finite(payload))};\n")
     files.append(SITE_DATA_FILE)
+    export.write_json(out_dir / "evidence-sentences.json",
+                      evidence_sentences(graph or {}, texts, report["run"].get("domain", "")))
+    files.append("evidence-sentences.json")
     files.append(explorer.copy_saved_queries(out_dir).name)
     return BuiltSite(out_dir=out_dir, files=tuple(sorted(files)), readers=tuple(readers))
 

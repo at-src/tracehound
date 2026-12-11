@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Citation evidence</title><link rel="stylesheet" href="style.css"><style>
+#controls label {display:block; margin:1rem 0 .4rem; font-weight:600}
+#controls select {display:block; width:min(100%,54rem); margin-top:.4rem; padding:.5rem; font:inherit}
+#controls details {border-top:1px solid var(--line); padding:.7rem 0; overflow-wrap:anywhere}
+#controls summary {cursor:pointer}
+#controls button {padding:.4rem .7rem}
+#controls blockquote {border-left:3px solid var(--accent); margin-left:0; padding-left:1rem}
+</style></head>
+<body><header><a href="index.html">Report</a><h1>Citation evidence</h1></header>
+<main><p id="status" role="status">Loading the investigation…</p>
+<section id="controls" hidden><label>Document <select id="document"></select></label>
+<label>Include <select id="mode"></select></label>
+<button id="reset" hidden>Restore excluded citation</button>
+<p id="summary"></p>
+<div id="sharing" hidden><a id="permalink">Open this comparison</a> <button id="copy" type="button">Copy evidence link</button></div>
+<h2>Inspect a path</h2>
+<label>Citing document <select id="path"></select></label><div id="steps"></div>
+<h2>What this document cites</h2><div id="outgoing"></div></section></main>
+<script src="evidence.js" defer></script></body></html>

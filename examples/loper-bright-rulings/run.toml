@@ -16,7 +16,7 @@ timezone = "UTC"
 
 [sources]
 include = ["courtlistener"]
-dir = "C:\\hc\\tracehound\\sources"
+dir = "../../sources"
 
 [collect]
 max_pages_per_source = 500

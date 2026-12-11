@@ -23,3 +23,6 @@ scratch/
 *.rl
 *.rl-wal
 !examples/**/*.rl
+
+# Kiro workspace files stay local
+.kiro/

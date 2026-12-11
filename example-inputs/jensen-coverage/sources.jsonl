@@ -1,0 +1,77 @@
+{"key": "abc", "name": "ABC News", "region": "US", "kind": "outlet"}
+{"key": "afp", "name": "AFP", "region": "Europe", "kind": "outlet"}
+{"key": "aljazeera", "name": "Al Jazeera", "region": "Other", "kind": "outlet"}
+{"key": "apnews", "name": "Associated Press", "region": "US", "kind": "newspaper", "domains": ["apnews.com"]}
+{"key": "atlantic", "name": "The Atlantic", "region": "US", "kind": "magazine", "domains": ["www.theatlantic.com"]}
+{"key": "axios", "name": "Axios", "region": "US", "kind": "newspaper", "domains": ["www.axios.com"]}
+{"key": "barrons", "name": "Barron's", "region": "US", "kind": "magazine", "domains": ["www.barrons.com"]}
+{"key": "bbc", "name": "BBC News", "region": "Europe", "kind": "broadcaster", "domains": ["www.bbc.com"]}
+{"key": "bloomberg", "name": "Bloomberg", "region": "US", "kind": "news service", "domains": ["www.bloomberg.com"]}
+{"key": "businessinsider", "name": "Business Insider", "region": "US", "kind": "outlet"}
+{"key": "cbs", "name": "CBS News", "region": "US", "kind": "outlet"}
+{"key": "cna", "name": "CNA (Channel NewsAsia)", "region": "Asia", "kind": "outlet"}
+{"key": "cnbc", "name": "CNBC.com", "region": "US", "kind": "broadcaster", "domains": ["www.cnbc.com"]}
+{"key": "cnn", "name": "CNN", "region": "US", "kind": "broadcaster", "domains": ["www.cnn.com"]}
+{"key": "conversation", "name": "The Conversation", "region": "Other", "kind": "outlet"}
+{"key": "dailymail", "name": "Daily Mail (MailOnline)", "region": "Europe", "kind": "newspaper", "domains": ["www.dailymail.com", "www.thisismoney.co.uk"]}
+{"key": "doc_8k", "name": "Nvidia 8-K filing (SEC)", "region": null, "kind": "primary"}
+{"key": "doc_china_mfa", "name": "China's foreign ministry", "region": null, "kind": "primary"}
+{"key": "doc_congress", "name": "Congressional letters and statements", "region": null, "kind": "primary"}
+{"key": "doc_culper", "name": "Culper Research short report", "region": null, "kind": "primary"}
+{"key": "doc_doj", "name": "DOJ and court filings", "region": null, "kind": "primary"}
+{"key": "doc_huang_letter", "name": "Jensen's letter to staff", "region": null, "kind": "primary"}
+{"key": "doc_kress_letter", "name": "Kress and Jones letter to staff", "region": null, "kind": "primary"}
+{"key": "doc_nvidia_statement", "name": "Nvidia and board statements", "region": null, "kind": "primary"}
+{"key": "doc_singapore", "name": "Singapore government statements", "region": null, "kind": "primary"}
+{"key": "doc_trump_post", "name": "Trump's Truth Social posts", "region": null, "kind": "primary"}
+{"key": "doc_white_house", "name": "White House statements", "region": null, "kind": "primary"}
+{"key": "doc_x_posts", "name": "Posts on X", "region": null, "kind": "primary"}
+{"key": "dw", "name": "Deutsche Welle English", "region": "Europe", "kind": "broadcaster", "domains": ["www.dw.com"]}
+{"key": "economictimes", "name": "Indian media (Economic Times, Mint)", "region": "Asia", "kind": "outlet"}
+{"key": "economist", "name": "The Economist", "region": "Europe", "kind": "magazine", "domains": ["www.economist.com"]}
+{"key": "euronews", "name": "Euronews English", "region": "Europe", "kind": "broadcaster", "domains": ["www.euronews.com"]}
+{"key": "forbes", "name": "Forbes", "region": "US", "kind": "magazine", "domains": ["www.forbes.com"]}
+{"key": "fortune", "name": "Fortune", "region": "US", "kind": "magazine", "domains": ["fortune.com"]}
+{"key": "foxbusiness", "name": "Fox Business", "region": "US", "kind": "broadcaster", "domains": ["www.foxbusiness.com"]}
+{"key": "foxnews", "name": "Fox News", "region": "US", "kind": "broadcaster", "domains": ["www.foxnews.com"]}
+{"key": "ft", "name": "Financial Times", "region": "Europe", "kind": "newspaper", "domains": ["www.ft.com"]}
+{"key": "globaltimes", "name": "Global Times", "region": "Asia", "kind": "outlet"}
+{"key": "guardian", "name": "The Guardian", "region": "Europe", "kind": "newspaper", "domains": ["www.theguardian.com"]}
+{"key": "independent", "name": "The Independent", "region": "Europe", "kind": "newspaper", "domains": ["www.independent.co.uk", "www.the-independent.com"]}
+{"key": "irishtimes", "name": "The Irish Times", "region": "Europe", "kind": "newspaper", "domains": ["www.irishtimes.com"]}
+{"key": "latimes", "name": "Los Angeles Times", "region": "US", "kind": "newspaper", "domains": ["www.latimes.com"]}
+{"key": "lawsix", "name": "Law360 / legal press", "region": "US", "kind": "outlet"}
+{"key": "marketwatch", "name": "MarketWatch", "region": "US", "kind": "outlet"}
+{"key": "nbcnews", "name": "NBC News", "region": "US", "kind": "broadcaster", "domains": ["www.nbcnews.com"]}
+{"key": "newsweek", "name": "Newsweek", "region": "US", "kind": "magazine", "domains": ["www.newsweek.com"]}
+{"key": "newyorker", "name": "The New Yorker", "region": "US", "kind": "magazine", "domains": ["www.newyorker.com"]}
+{"key": "npr", "name": "NPR", "region": "US", "kind": "outlet"}
+{"key": "nymag", "name": "New York Magazine (Intelligencer, Curbed)", "region": "US", "kind": "magazine", "domains": ["nymag.com", "www.curbed.com"]}
+{"key": "nypost", "name": "New York Post", "region": "US", "kind": "newspaper", "domains": ["nypost.com"]}
+{"key": "nyt", "name": "The New York Times", "region": "US", "kind": "newspaper", "domains": ["www.nytimes.com"]}
+{"key": "pbs", "name": "PBS", "region": "US", "kind": "outlet"}
+{"key": "person0", "name": "Person 0", "region": null, "kind": "anonymous_source"}
+{"key": "politico", "name": "Politico (US)", "region": "US", "kind": "newspaper", "domains": ["www.politico.com"]}
+{"key": "politicoeu", "name": "Politico Europe", "region": "Europe", "kind": "newspaper", "domains": ["www.politico.eu"]}
+{"key": "reuters", "name": "Reuters", "region": "US", "kind": "newspaper", "domains": ["www.reuters.com"]}
+{"key": "scmp", "name": "South China Morning Post", "region": "Asia", "kind": "outlet"}
+{"key": "semafor", "name": "Semafor", "region": "US", "kind": "outlet"}
+{"key": "semianalysis", "name": "SemiAnalysis", "region": "US", "kind": "outlet"}
+{"key": "sky", "name": "Sky News", "region": "Europe", "kind": "outlet"}
+{"key": "spectator", "name": "The Spectator", "region": "Europe", "kind": "magazine", "domains": ["spectator.com"]}
+{"key": "straitstimes", "name": "The Straits Times", "region": "Asia", "kind": "outlet"}
+{"key": "techcrunch", "name": "TechCrunch", "region": "US", "kind": "outlet"}
+{"key": "telegraph", "name": "The Telegraph", "region": "Europe", "kind": "newspaper", "domains": ["www.telegraph.co.uk"]}
+{"key": "theedge", "name": "The Edge Malaysia", "region": "Asia", "kind": "outlet"}
+{"key": "thehill", "name": "The Hill", "region": "US", "kind": "outlet"}
+{"key": "theinformation", "name": "The Information", "region": "US", "kind": "newspaper", "domains": ["www.theinformation.com"]}
+{"key": "theregister", "name": "The Register", "region": "Europe", "kind": "outlet"}
+{"key": "thetimes", "name": "The Times and The Sunday Times", "region": "Europe", "kind": "newspaper", "domains": ["www.thetimes.com"]}
+{"key": "time", "name": "Time", "region": "US", "kind": "magazine", "domains": ["time.com"]}
+{"key": "tomshardware", "name": "Tom's Hardware", "region": "US", "kind": "outlet"}
+{"key": "usatoday", "name": "USA Today", "region": "US", "kind": "newspaper", "domains": ["www.usatoday.com"]}
+{"key": "vanityfair", "name": "Vanity Fair", "region": "US", "kind": "magazine", "domains": ["www.vanityfair.com"]}
+{"key": "wapo", "name": "The Washington Post", "region": "US", "kind": "newspaper", "domains": ["www.washingtonpost.com"]}
+{"key": "wired", "name": "WIRED", "region": "US", "kind": "magazine", "domains": ["www.wired.com"]}
+{"key": "wsj", "name": "The Wall Street Journal", "region": "US", "kind": "newspaper", "domains": ["www.wsj.com"]}
+{"key": "yahoo", "name": "Yahoo Finance", "region": "US", "kind": "outlet"}

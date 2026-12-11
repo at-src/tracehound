@@ -687,6 +687,10 @@
       
       main.appendChild(meta);
       var h = el("h3", { class: "s-head" }); h.appendChild(link(s.url, s.headline)); main.appendChild(h);
+      if (s.document_id) {
+        var evidence = el("a", { href: "evidence.html?id=" + encodeURIComponent(s.document_id) }, "Inspect citation evidence");
+        main.appendChild(evidence);
+      }
       if (s.dek) main.appendChild(el("p", { class: "s-dek" }, s.dek));
       if (s.rationale) { var why = el("p", { class: "s-why" }); why.appendChild(el("b", null, "Why this score: ")); why.appendChild(document.createTextNode(s.rationale)); main.appendChild(why); }
       li.appendChild(main);

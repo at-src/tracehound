@@ -7,6 +7,8 @@ import shutil
 import urllib.parse
 from pathlib import Path
 
+import pytest
+
 from tracehound.adapters.courts import CourtsAdapter
 from tracehound.cli import main
 from tracehound.collect import fetch
@@ -88,14 +90,18 @@ def test_missing_token_is_usage_before_any_request(tmp_path, monkeypatch, capsys
     assert fake.calls == []
 
 
-def test_courts_run_end_to_end(tmp_path, monkeypatch, capsys):
+@pytest.mark.parametrize("from_url", [False, True])
+def test_courts_run_end_to_end(tmp_path, monkeypatch, capsys, from_url):
     """Requirements 1.1, 1.2: the seed, the rulings it cites and a ruling citing it, linked by reference
     citations; the token goes only to the API host."""
     fake = _setup(tmp_path, monkeypatch)
     monkeypatch.setenv("COURTLISTENER_API_TOKEN", "test-token-not-real")
     runs = tmp_path / "runs"
-    assert _cli(capsys, runs, *INIT, "--from-config", str(tmp_path / "base.toml"))[0] == ExitCode.OK
-    code, envelope = _cli(capsys, runs, "run", "c")
+    if from_url:
+        code, envelope = _cli(capsys, runs, "trace", "https://www.courtlistener.com/opinion/3/loper-bright/", "--name", "c")
+    else:
+        assert _cli(capsys, runs, *INIT, "--from-config", str(tmp_path / "base.toml"))[0] == ExitCode.OK
+        code, envelope = _cli(capsys, runs, "run", "c")
     assert code == ExitCode.OK, envelope
     assert all(auth == "Token test-token-not-real" for url, auth in fake.calls)
     assert all(urllib.parse.urlsplit(url).hostname == "www.courtlistener.com" for url, _ in fake.calls)

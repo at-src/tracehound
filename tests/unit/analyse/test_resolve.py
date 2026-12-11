@@ -48,7 +48,7 @@ DOCS = [
     ("d-b2", "beta", "2025-03-02", "2025-03-02T08:00:00Z"),   # same day as b1, earlier time
     ("d-b4", "beta", "2025-03-04", "2025-03-04T08:00:00Z"),   # dated after a1
     ("d-b5", "beta", "2025-03-01", "2025-03-01T06:00:00Z"),
-    ("d-b6", "beta", "2025-03-01", "2025-03-01T06:00:00Z"),   # same time as b5; b5 wins by id
+    ("d-b6", "beta", "2025-03-01", "2025-03-01T06:00:00Z"),   # same time as b5; the credit stays at outlet level
 ]
 CREDITS = [
     ("d-a1", "beta", "credit", (1, 2, 3, 5)),     # partly resolved
@@ -58,7 +58,7 @@ CREDITS = [
 CARRIES = [
     ("d-a1", "c-one", (1,)), ("d-a1", "c-two", (2,)), ("d-a1", "c-three", (3,)),
     ("d-a2", "c-one", (0,)), ("d-a3", "c-one", (0,)),
-    ("d-b1", "c-one", (0,)), ("d-b2", "c-one", (4,)), ("d-b4", "c-two", (0,)),
+    ("d-b1", "c-unrelated", (0,)), ("d-b2", "c-one", (4,)), ("d-b4", "c-two", (0,)),
     ("d-b5", "c-three", (0,)), ("d-b6", "c-three", (0,)),
 ]
 
@@ -74,16 +74,15 @@ def test_resolution_and_rerun(store):
     """Resolved, unresolved and partly resolved credits; same-day order by published_at then id; a target dated
     after the citing document is not used; running again changes nothing (Property 32; Requirements 24.1-24.9)."""
     stats = resolve_credits(store)
-    assert stats == ResolutionStats(resolved=3, unresolved=3)
+    assert stats == ResolutionStats(resolved=2, unresolved=4)
     assert cites(store) == [
-        ("d-a1", "beta", "credit", "name", (2, 5), 2, None, "according to beta"),
+        ("d-a1", "beta", "credit", "name", (2, 3, 5), 3, None, "according to beta"),
         ("d-a1", "d-b2", "credit", "claim_date", (1,), 1, "beta", "according to beta"),
-        ("d-a1", "d-b5", "credit", "claim_date", (3,), 1, "beta", "according to beta"),
         ("d-a2", "d-b2", "first_credit", "claim_date", (0,), 1, "beta", "according to beta"),
         ("d-a3", "registry", "credit", "name", (0,), 1, None, "according to registry"),
     ]
     run = store.read("run_info")[0]
-    assert (run["credits_resolved"], run["credits_unresolved"]) == (3, 3)
+    assert (run["credits_resolved"], run["credits_unresolved"]) == (2, 4)
     before = (store.read("graph_nodes"), store.read("graph_relationships"))
     assert resolve_credits(store) == stats
     assert (store.read("graph_nodes"), store.read("graph_relationships")) == before
@@ -95,18 +94,16 @@ def test_ids_limit_resolution(store):
     assert [c[:2] for c in cites(store) if c[3] == "claim_date"] == [("d-a2", "d-b2")]
 
 
-def test_resolved_sentences_merge_into_an_existing_edge(store):
-    """When the resolved edge already exists, its sentence indexes are merged (union, sorted) and its count
-    is their number; resolving again changes nothing (Requirements 24.5, 24.9)."""
+def test_legacy_inference_is_rechecked(store):
+    """Recheck historical inferences against current claim evidence and keep unmatched sentences at the outlet."""
     store.write("resolve_credits", [{"from_id": "d-a1", "to_id": "d-b2", "kind": "credit",
                                      "credited_source": "beta", "sentence_indexes": [7, 4]}])
     resolve_credits(store)
     edge = next(c for c in cites(store) if c[:3] == ("d-a1", "d-b2", "credit"))
-    assert edge[3:7] == ("claim_date", (1, 4, 7), 3, "beta")
+    assert edge[3:7] == ("claim_date", (1,), 1, "beta")
+    assert next(c[4] for c in cites(store) if c[:2] == ("d-a1", "beta")) == (2, 3, 4, 5, 7)
     before = (store.read("graph_nodes"), store.read("graph_relationships"))
     resolve_credits(store)
-    store.write("resolve_credits", [{"from_id": "d-a1", "to_id": "d-b2", "kind": "credit",
-                                     "credited_source": "beta", "sentence_indexes": [1, 4]}])
     assert (store.read("graph_nodes"), store.read("graph_relationships")) == before
 
 

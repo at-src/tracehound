@@ -1,0 +1,154 @@
+[
+  {
+    "run": "musk-trump-accounts-full",
+    "case": "explicit",
+    "from_id": "d-01b84649c614f27b",
+    "source": null,
+    "evidence": "https://ir.spacex.com/updates/releases-details/2026/SpaceX-to-Invest-in-the-Next-Generation-of-Americans-2026-r_LYQ5cH94/default.aspx",
+    "expected_document": "d-4f5f9d7c74bc539c",
+    "candidates": [],
+    "reviewer": "agent",
+    "kind": "link",
+    "sentence_index": 16
+  },
+  {
+    "run": "musk-trump-accounts-full",
+    "case": "explicit",
+    "from_id": "d-01d7a5396a7be750",
+    "source": null,
+    "evidence": "https://trumpaccounts.gov/",
+    "expected_document": "d-50353b8996b165fb",
+    "candidates": [],
+    "reviewer": "agent",
+    "kind": "link",
+    "sentence_index": 19
+  },
+  {
+    "run": "musk-trump-accounts-full",
+    "case": "outlet_only",
+    "from_id": "d-0bf4cd8fb7ffc4e9",
+    "source": "thehill_com",
+    "evidence": "told The Hill",
+    "expected_document": null,
+    "candidates": [],
+    "reviewer": "agent",
+    "kind": "credit",
+    "sentence_index": 64
+  },
+  {
+    "run": "musk-trump-accounts-full",
+    "case": "outlet_only",
+    "from_id": "d-16d60f7881b46e22",
+    "source": "washingtonpost_com",
+    "evidence": "the Washington Post said",
+    "expected_document": null,
+    "candidates": [],
+    "reviewer": "agent",
+    "kind": "credit",
+    "sentence_index": 107
+  },
+  {
+    "run": "jensen-coverage",
+    "case": "outlet_only",
+    "from_id": "d-0033eb998808b7e0",
+    "source": "doc_china_mfa",
+    "evidence": "doc_china_mfa",
+    "expected_document": null,
+    "candidates": [],
+    "reviewer": "agent",
+    "kind": "credit",
+    "sentence_index": 0
+  },
+  {
+    "run": "jensen-coverage",
+    "case": "same_day",
+    "from_id": "d-005059d04e96d62a",
+    "source": "nyt",
+    "evidence": "nyt",
+    "expected_document": null,
+    "candidates": [
+      "d-1821cb9bf96a6f2f",
+      "d-35c82855f0d5e16b",
+      "d-4d73fcd18d6d749f",
+      "d-53769a62f7dd1222",
+      "d-58fe8961a5c843d4",
+      "d-686495cfb24f19aa",
+      "d-99c15bbe78c0e5fe",
+      "d-c1af2be08393c44d",
+      "d-c41332572725dc70",
+      "d-f6bbcff0946ad1fe"
+    ],
+    "reviewer": "agent",
+    "kind": "credit",
+    "sentence_index": 0
+  },
+  {
+    "run": "jensen-coverage",
+    "case": "outlet_only",
+    "from_id": "d-005059d04e96d62a",
+    "source": "doc_8k",
+    "evidence": "doc_8k",
+    "expected_document": null,
+    "candidates": [],
+    "reviewer": "agent",
+    "kind": "credit",
+    "sentence_index": 0
+  },
+  {
+    "run": "jensen-coverage",
+    "case": "same_day",
+    "from_id": "d-00f3f701e8a3ce7e",
+    "source": "cnbc",
+    "evidence": "cnbc",
+    "expected_document": null,
+    "candidates": [
+      "d-159332a91e8d44d6",
+      "d-17557aa27799239b",
+      "d-31f4c15e5c844de6",
+      "d-6278adffddcfe18e",
+      "d-68ca1dfabc472cb2",
+      "d-a1076ae81a5e12ee",
+      "d-a6d000d5ce0ef873",
+      "d-b0386c69dd65e62b",
+      "d-ba93045b5ee382c0",
+      "d-c87aa85e8aed8b92",
+      "d-fa7f0b6ab93430e7"
+    ],
+    "reviewer": "agent",
+    "kind": "credit",
+    "sentence_index": 0
+  },
+  {
+    "run": "jensen-coverage",
+    "case": "ambiguous",
+    "from_id": "d-01b35b28994ba93b",
+    "source": "nyt",
+    "evidence": "nyt",
+    "expected_document": null,
+    "candidates": [
+      "d-5820928c96f49340",
+      "d-c895f70060475804",
+      "d-f67e5fdc5a075fef"
+    ],
+    "reviewer": "agent",
+    "kind": "credit",
+    "sentence_index": 0
+  },
+  {
+    "run": "jensen-coverage",
+    "case": "ambiguous",
+    "from_id": "d-0e7e4b71ee38600e",
+    "source": "theinformation",
+    "evidence": "theinformation",
+    "expected_document": null,
+    "candidates": [
+      "d-65e72e39a55d891f",
+      "d-92445a4560f30fdf",
+      "d-a00148a8bd1091b8",
+      "d-de31058da809fdef"
+    ],
+    "reviewer": "agent",
+    "kind": "credit",
+    "sentence_index": 0
+  }
+]

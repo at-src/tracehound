@@ -42,7 +42,7 @@ REL_LOADERS: dict[tuple[str, str], str] = {
 
 # Saved read queries over the exported labels that the explorer offers, in menu order.
 EXPLORER_QUERIES: tuple[str, ...] = (
-    "run_summary", "documents_list", "document_summary", "upstream", "downstream", "reach", "reach_of",
+    "evidence_paths", "without_intermediary", "run_summary", "documents_list", "document_summary", "upstream", "downstream", "reach", "reach_of",
     "shortest_path", "cites_from", "citation_edges", "first_reporter", "origin", "claim_spread", "claim_reach",
     "claim_carriers", "source_ranking", "source_citation_share", "source_table", "timeline_daily",
 )

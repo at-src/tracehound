@@ -4,7 +4,9 @@ from __future__ import annotations
 
 import datetime
 import json
+import shutil
 import tomllib
+from pathlib import Path
 
 import pytest
 
@@ -72,6 +74,24 @@ def test_trace_url_derives_the_run_and_runs_it(env):
     assert config["sources"]["include"] == [] and config["seeds"]["urls"] == [SEED]
     assert [(a.run, a.offline, a.approve_model_calls) for a in calls] == [(name, True, True)]
     assert any((runs / name / "cache").iterdir())
+
+
+@pytest.mark.parametrize(("url", "adapter", "identifier"), [
+    ("https://doi.org/10.5555/ABC", "papers", "doi:10.5555/ABC"),
+    ("https://arxiv.org/pdf/2210.03629v2.pdf", "papers", "arxiv:2210.03629"),
+    ("https://openalex.org/W123", "papers", "openalex:W123"),
+    ("https://www.courtlistener.com/opinion/9986254/example/", "courts", "cluster:9986254"),
+])
+def test_record_url_initializes_native_adapter(env, url, adapter, identifier):
+    cli, _, calls, runs = env
+    profile = "openalex.toml" if adapter == "papers" else "courtlistener.toml"
+    shutil.copy(Path(__file__).resolve().parents[2] / "sources" / profile, runs.parent / "sources")
+    code, out = cli(url, "--name", "investigation", "--subject", "Example")
+    assert code == ExitCode.AWAITING_MODEL, out["errors"]
+    config = tomllib.loads((runs / "investigation/run.toml").read_text(encoding="utf-8"))
+    assert config["run"]["adapter"] == adapter
+    assert config["adapter"]["seeds"] == [identifier]
+    assert calls[0].run == "investigation"
 
 
 def test_trace_url_overrides_and_undated_seed(env):

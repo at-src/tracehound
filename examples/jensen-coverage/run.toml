@@ -16,7 +16,7 @@ timezone = "UTC"
 
 [sources]
 include = ["files"]
-dir = "C:\\hc\\tracehound\\sources"
+dir = "../../sources"
 
 [collect]
 max_pages_per_source = 5000
@@ -65,5 +65,5 @@ claim_groups_per_call = 20
 samples_per_group = 5
 
 [adapter]
-folder = "C:/hc/tracehound/scratch/jensen-files"
+folder = "example-inputs/jensen-coverage"
 nouns = {document = ["story", "stories"], source = ["outlet", "outlets"]}

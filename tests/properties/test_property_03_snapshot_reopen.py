@@ -156,6 +156,13 @@ def _params(name: str, documents: list[dict], source_keys: list[str]) -> list[di
         sets = [{"id": i} for i in ids]
     elif rest == {"ids"}:
         sets = [{"ids": None}, {"ids": ids}, {"ids": ids[:1]}, {"ids": []}]
+    elif rest == {"id", "source"}:
+        sets = [{"id": ids[0], "source": key} for key in [*source_keys[:1], "unknown-source"]]
+    elif rest == {"excluded"}:
+        sets = [{"excluded": []}, {"excluded": ids[:1]}]
+    elif rest == {"id", "mode", "omit_from", "omit_to", "omit_kind"}:
+        sets = [dict(id=ids[0], mode=mode, omit_from="", omit_to="", omit_kind="")
+                for mode in ("all", "direct", "documented", "reliance")]
     elif rest == {"event"}:
         dates = sorted(d["date"] for d in documents if d["date"])
         inside = dates[len(dates) // 2] if dates else "2025-01-01"

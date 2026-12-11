@@ -1,12 +1,40 @@
 # tracehound
 
-tracehound is for finding where a claim came from. Give it one link to a news story, a research paper or a court ruling, and it walks upstream to the source the claim started from and downstream to everyone who repeated it: who carried it first, who credited whom, how far it spread, and how each document worded it.
+Tracehound follows the evidence behind a claim. Give your agent a news article, research paper or CourtListener opinion. It builds a citation graph, traces the earliest source in the collected records and shows which later documents depend on it.
 
 It's for anyone whose work starts with "where did this come from?": journalists and editors checking a story before they repeat it, fact-checkers and OSINT researchers following a statement from a post or a press release through the coverage, researchers tracing which earlier work a paper relied on and who built on it, legal researchers following a ruling through the cases it cites and the ones that cite it, and readers who want to see the trail behind what they read.
 
 A claim in forty outlets can rest on one report. A paper can build on a result that was only mentioned in passing. Following that trail by hand means opening every document, every link and every "according to". tracehound does it in one run, writes everything to one Relate graph file, and builds a report that opens offline. Every number in the report comes from a saved query over that graph, so the same graph always gives the same answer. tracehound measures: it does not call coverage a campaign or a claim false, and it does not decide who is right.
 
-It runs from the command line or through the user's own coding agent, packaged as a Kiro Power in [`power/`](power/). The agent runs the commands and answers the few model steps with its own model, so there is no API key and no account.
+Use the CLI directly or run it through your coding agent. The agent answers pending model requests using its own model. All six saved investigations can be explored locally without credentials. [Agent instructions](power/dev.kiro/INSTRUCTIONS.md)
+
+## Reproduce a finding
+
+From the repository root in an active Python 3.11+ virtual environment, run:
+
+```sh
+python -m pip install "relate-db==1.5.0" .
+tracehound verify loper-bright-rulings --runs-dir examples
+```
+
+The command opens the included Relate store, checks its hash and replays the ranking. For *Skidmore v. Swift & Co.* it finds six direct citations and twelve reachable rulings among twenty other records. It also prints a path through *Loper Bright* so you can see how one ruling reaches another.
+
+## Run an investigation with your agent
+
+Open this repository in your coding agent. Give it this request:
+
+> Read `power/dev.kiro/INSTRUCTIONS.md` and its model-step instructions. Install Tracehound in a virtual environment using the setup section. From the repository root, initialize harbor-trace from quickstart/run.toml, then run it. Answer each pending model request and resume. Which records trace back to the original Harbor notice? Can you identify the specific Wire article the Daily credited? Give me the citation path, the supporting evidence, and the report location.
+
+This five-record fictional investigation runs from local JSON Lines with the agent you already use. It imports the claim labels and exercises the live agent handoff for headline tone. The key commands, in order, are:
+
+```sh
+tracehound init harbor-trace --from-config quickstart/run.toml --json
+tracehound run harbor-trace --json
+# On exit 3, follow the model-step instructions and rerun the preceding command.
+tracehound verify harbor-trace --json
+```
+
+A successful run writes `runs/harbor-trace/harbor-trace.rl` and `runs/harbor-trace/report/index.html`. Two Wire bulletins cite the board notice directly. Radio cites the morning bulletin, giving the notice three reachable records. The Daily credits Wire by name and either bulletin could fit. Those structural results hold across valid tone responses.
 
 ![The claim timeline: one claim followed through 824 stories from 40 outlets, with the selected story ringed, what it cites above and the stories that cite it below](docs/images/claim-timeline.png)
 
@@ -15,7 +43,38 @@ It runs from the command line or through the user's own coding agent, packaged a
 ![The ReAct paper on arXiv traced from itself: the papers it relied on and the papers that reached it, with one citing paper selected](docs/images/arxiv-react-hover.png)
 
 *A paper traced from itself: ReAct (arXiv 2210.03629), reached by 30 of 62 papers, 8 of them through citations for method or results.*
+## Inspect citation evidence
+
+From an installed checkout, open a finished investigation and verify its reach finding:
+
+```sh
+tracehound verify loper-bright-rulings --runs-dir examples
+tracehound serve jensen-coverage --runs-dir examples
+```
+
+Open **Citation evidence** in the served report. Pick a document and change which citations count. The browser runs a saved Cypher traversal against its local Relate copy. Select a citing document to inspect the links in its path, their recorded evidence, and any available sentence excerpts. **Set aside this citation** excludes that edge for the current comparison. A document remains reachable if another qualifying path survives within six hops.
+
+Use **Copy evidence link** to reopen the same document, comparison, citation exclusion and citing record. Relate reruns the comparison when the link opens. Links work for readers with access to the same served report. A localhost link points to the reader's own machine.
+
+In the shipped Jensen investigation, 177 stories connect directly to *Nvidia Chief, Jensen Huang, Is Seen as Target of Chinese Spy Plot*. Of those, 57 have recorded URL links. The saved investigation includes historical article-level inferences. New resolution runs retain an outlet credit whenever multiple articles match. Papers also support method/result-only paths. Court references identify the source opinion record.
+
+News reach rankings use editorial records as their denominator. The full text report lists cited primary documents, other linked pages and external domains separately. All six example directories support `tracehound verify <example> --json`; the result contains the hash check, the replayed ranking, the counts and one citation path in citing-to-cited order.
+
+The [attribution benchmark](tests/fixtures/attribution/README.md) records the scope and limitations of the frozen review cases.
+
 ## What it answers
+
+**Which documents depend on one intermediary?** In the Loper Bright report, select *Skidmore v. Swift & Co.* in Citation evidence. Under **Include**, choose **Without Supreme Court of the United States as intermediary**. Six of the twelve citing rulings still reach Skidmore. Every direct citation survives because the court can still publish either endpoint. Select an excluded ruling to inspect the route it previously used. An agent can replay the same traversal with the following command from the repository root.
+
+```sh
+tracehound query loper-bright-rulings without_intermediary --runs-dir examples --param id=d-10f024158ccd8d09 --param source=court_scotus --json
+```
+
+**Start with a link.** Give `tracehound trace` a news article, DOI resolver URL, modern arXiv abstract/PDF URL, OpenAlex work URL or CourtListener opinion URL. For example, `tracehound trace https://arxiv.org/abs/2210.03629 --name react-trail --subject ReAct` starts the papers adapter and follows its reference and citation settings. A CourtListener opinion uses the courts adapter and requires `COURTLISTENER_API_TOKEN`. Paper and court links default to a window from year 1000 through today so earlier citations qualify. Use `--start` and `--end` to narrow it. Live coverage depends on the source index and accessible article text.
+
+For a corpus you already have, the files adapter accepts dated JSON Lines records. The quickstart includes a working five-record example. A discussion export can represent posts as documents and explicit links as citations. A reply or mention alone does not establish attribution.
+
+For larger paper investigations, set `OPENALEX_API_KEY` in the environment. Tracehound sends it in the authorization header to the official API. OpenAlex requires a key for cursor paging beyond the first page. [OpenAlex authentication](https://help.openalex.org/api/authentication/)
 
 | Question | Where the report shows it |
 |---|---|
@@ -45,7 +104,7 @@ flowchart LR
 | Wikipedia | Wiki | Article | Reference | `wiki` |
 | Anything else | Any | Any dated record | Any link | `files` (JSON Lines) |
 
-Each run is one [Relate](https://relatedb.ai) graph file, `runs/<run>/<run>.rl`. Relate is an embedded graph database queried with Cypher. tracehound keeps every query as a file in `src/tracehound/graph/queries/` (112 of them), and the report is exported only from their results.
+Each run is one [Relate](https://relatedb.ai) graph file, `runs/<run>/<run>.rl`. Relate is an embedded graph database queried with Cypher. tracehound keeps every query as a file in `src/tracehound/graph/queries/`, and the report is exported only from their results.
 
 ## How it works
 
@@ -55,7 +114,7 @@ flowchart LR
     T --> CO[collect<br/>sitemaps, feeds, APIs]
     CO --> CI[cite<br/>links, credits, references]
     CI --> CL[claims<br/>sentence groups, named by the agent]
-    CL --> RE[resolve<br/>credit to the earliest document]
+    CL --> RE[resolve<br/>credit to a uniquely matching document]
     RE --> TO[tone<br/>three raters on headlines]
     TO --> LA[language<br/>fact or attributed, loaded words]
     LA --> RA[rank<br/>PageRank in Cypher]
@@ -68,7 +127,7 @@ flowchart LR
 | `collect` | Reads each source's own news sitemaps, sitemaps, feeds and archive pages, or a public API. Follows robots.txt and AI-use opt-outs, rate-limits per host, and records every page it could not read and why. Removes wire copies and duplicates. |
 | `cite` | Finds citations without a model: links inside the article body, and attribution phrases such as "according to" matched against source names. App, share, shortener and search links are dropped. For papers, it reads reference lists and asks Semantic Scholar why each reference is cited: background, methodology or result. |
 | `claims` | Groups the sentences that mention the subject with local hashed embeddings in Relate's vector index (no model, no network), and asks the agent's model to name each group. A second short request merges groups that state the same thing. |
-| `resolve` | Turns "according to Outlet X" into a citation of Outlet X's earliest story that carries the same claim. |
+| `resolve` | Keeps the outlet credit unless exactly one eligible article matches the source, claim and date. Records a unique match as an inference. |
 | `tone` | Three independent raters score each headline and summary from −2 to +2. The median and the raters' agreement are published. |
 | `language` | Rules, checked against hand labels, find whether a claim is stated as fact or attributed, loaded words and unnamed sources. |
 | `rank` | PageRank over the citation graph, computed with iterative Cypher updates and checked against networkx in the tests, with sensitivity variants. |
@@ -102,7 +161,7 @@ Every page works on a phone and in dark mode.
 
 - `interface.py`: the store interface, the only way any module touches the database. Callers name a query; they never pass Cypher text.
 - `relate_store.py`: the Relate implementation and the only module that imports `relate`. Writes go in batches of 500 rows, each in its own transaction.
-- `queries/`: 112 saved queries, one `.cypher` file each, with a header naming what it returns, its parameters and whether it reads or writes. Reach and upstream use quantified path patterns (`-[:CITES]->{1,6}`), shortest paths use `SHORTEST`, related documents and co-citation are single pattern matches, and PageRank runs as iterative `SET` updates.
+- `queries/`: saved queries, one `.cypher` file each, with a header naming what it returns, its parameters and whether it reads or writes. Reach and upstream use quantified path patterns (`-[:CITES]->{1,6}`), shortest paths use `SHORTEST`, related documents and co-citation are single pattern matches, and PageRank runs as iterative `SET` updates.
 
 ### Collection (`src/tracehound/collect/`)
 
@@ -129,7 +188,7 @@ Everything domain-specific sits behind `base.py`: discovery, extraction, citatio
 
 - `citations.py`, `cite_stage.py`: citations into `CITES` relationships, one per citing document, target and kind, with a flag when the cited document is dated later.
 - `claims.py`, `embed.py`: sentence grouping with BLAKE2b-hashed word and bigram vectors, the naming requests, and the merge request for claims that state the same thing.
-- `resolve.py`: a credit becomes a citation of the credited source's earliest document carrying the same claim, dated no later than the citing one.
+- `resolve.py`: rechecks earlier inferences and preserves outlet-level credits when multiple articles match.
 - `tone.py`: three raters per batch, items shuffled per rater, median and exact and within-one agreement.
 - `language.py`, `review.py`: framing and loaded-word rules from short shipped word lists, and their scoring against hand labels.
 - `rank.py`: PageRank by Cypher iteration, four variants (damping 0.85, 0.5, 0.95 and unweighted) compared by Spearman rank correlation.
@@ -175,8 +234,19 @@ Requirements: Python 3.11 or later.
 ```sh
 # from a clone of this repository
 python -m venv .venv
-.venv/bin/pip install -e .[test]        # Windows: .venv\Scripts\pip install -e .[test]
+# macOS or Linux
+. .venv/bin/activate
+python -m pip install "relate-db==1.5.0" ".[test]"
 ```
+
+On Windows PowerShell, after creating the environment:
+
+```powershell
+.\.venv\Scripts\Activate.ps1
+python -m pip install "relate-db==1.5.0" ".[test]"
+```
+
+The example replay uses Relate 1.5.0. Run `python quickstart/check.py` from the repository root to exercise a fresh run with fixed fixture responses at the agent handoff. The [clean-install workflow](.github/workflows/reproduce.yml) runs that check on Windows, Linux and macOS using Python 3.12.
 
 Trace a story:
 
@@ -226,7 +296,7 @@ Every CLI command takes `--json`, prints one JSON object and exits with a fixed 
 
 | Command | What it does |
 |---|---|
-| `trace <url>` | Start a news trace from one story. `trace <run> --id <doc>` shows a document's upstream, downstream and reach. |
+| `trace <url>` | Start a trace from a news article, paper or CourtListener opinion URL. `trace <run> --id <doc>` shows a document's upstream, downstream and reach. |
 | `init <run>` | Create a run folder, its configuration and its graph. |
 | `run <run>` | Run every stage in order, skipping finished ones. |
 | `collect`, `cite`, `claims`, `resolve`, `tone`, `language`, `rank`, `export`, `report` | Run one stage. |

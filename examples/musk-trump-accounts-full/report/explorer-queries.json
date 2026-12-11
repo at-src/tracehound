@@ -42,6 +42,27 @@
   ],
   "saved": [
     {
+      "header": "one shortest eligible path per counted citing document, with ordered document IDs, citation kinds and evidence bases",
+      "name": "evidence_paths",
+      "params": [
+        "id",
+        "mode",
+        "omit_from",
+        "omit_kind",
+        "omit_to"
+      ],
+      "text": "// returns: one shortest eligible path per counted citing document, with ordered document IDs, citation kinds and evidence bases\n// params: $id, $mode, $omit_from, $omit_to, $omit_kind\n// mode: read\nMATCH p = ANY SHORTEST (target:Document {id: $id})\n  ((b:Document)<-[r:CITES]-(a:Document)\n    WHERE ($mode <> 'documented' OR NOT coalesce(r.resolution, '') IN ['claim_date', 'name'])\n      AND ($mode <> 'reliance' OR any(v IN coalesce(r.purpose, []) WHERE v IN ['methodology','result']))\n      AND NOT (a.id = $omit_from AND b.id = $omit_to AND r.kind = $omit_kind)\n  ){1,6}(c:Document {counted: true})\nWHERE c <> target\nWITH c,p WHERE $mode <> 'direct' OR length(p) = 1\nRETURN c.id AS id, c.headline AS headline, length(p) AS hops,\n       [n IN nodes(p) | n.id] AS nodes, [r IN relationships(p) | r.kind] AS kinds\nORDER BY hops, id\n"
+    },
+    {
+      "header": "shortest surviving citation path per counted document within six hops when documents published by $source cannot relay citations. Both endpoints remain eligible.",
+      "name": "without_intermediary",
+      "params": [
+        "id",
+        "source"
+      ],
+      "text": "// returns: shortest surviving citation path per counted document within six hops when documents published by $source cannot relay citations. Both endpoints remain eligible.\n// params: $id, $source\n// mode: read\nMATCH (:Source {key: $source})-[:PUBLISHED]->(owned:Document)\nWITH collect(DISTINCT owned.id) AS blocked\nMATCH p = ANY SHORTEST (target:Document {id: $id})\n  ((b:Document)<-[r:CITES]-(a:Document)\n    WHERE b.id = $id OR NOT b.id IN blocked\n  ){1,6}(c:Document {counted: true})\nWHERE c <> target\nRETURN c.id AS id, c.headline AS headline, length(p) AS hops,\n       [n IN nodes(p) | n.id] AS nodes, [r IN relationships(p) | r.kind] AS kinds\nORDER BY hops, id\n"
+    },
+    {
       "header": "one row summarising what the run covers: documents (counted Documents), dated (those with a date), first_date and last_date (earliest and latest dates of counted Documents, null when none is dated), sources (Sources that published counted Documents), cited_sources (Sources outside the corpus that counted Documents cite), references (Documents that are not counted) and claims (Claims carried by counted Documents)",
       "name": "run_summary",
       "params": [],

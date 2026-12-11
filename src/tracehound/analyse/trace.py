@@ -179,7 +179,7 @@ def _configure_trace(parser: argparse.ArgumentParser) -> None:
     from tracehound.seedtrace import add_seed_options  # noqa: PLC0415
 
     parser.add_argument("run", metavar="RUN_OR_URL",
-                        help="run name (trace a document in that run) or a story URL (start a news trace from it)")
+                        help="run name or a news article, paper or CourtListener opinion URL")
     which = parser.add_argument_group("trace <run> (one document in an existing run; give --id or --url)")
     which.add_argument("--id", default=None, help="id of the document to trace")
     which.add_argument("--url", default=None, help="URL of the document to trace (canonical, copy or seed URL)")
@@ -190,7 +190,7 @@ def _configure_trace(parser: argparse.ArgumentParser) -> None:
     add_seed_options(parser)
 
 
-register(Command(name="trace", help="start a news trace from a story URL, or show a document's upstream and "
+register(Command(name="trace", help="start an investigation from a record URL, or show a document's upstream and "
                                     "downstream citations, its reach and a shortest path",
                  configure=_configure_trace, handler=_trace_handler))
 

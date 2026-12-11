@@ -1,0 +1,22 @@
+name: Reproduce investigations
+on: [push, pull_request, workflow_dispatch]
+jobs:
+  clean-install:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install "relate-db==1.5.0" .
+      - run: python quickstart/check.py
+      - name: Replay every shipped investigation
+        shell: bash
+        run: |
+          for folder in examples/*/; do
+            tracehound verify "$(basename "$folder")" --json || exit 1
+          done

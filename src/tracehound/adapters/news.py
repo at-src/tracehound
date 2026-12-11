@@ -56,6 +56,7 @@ from tracehound.adapters.base import CitationContext, CitedDocument, DocumentTyp
 from tracehound.analyse.citations import Citation
 from tracehound.analyse.registry import ANALYSES
 from tracehound.analyse.sentences import split_sentences
+from tracehound.collect.primary import is_quote_page
 from tracehound.collect.dedup import MEDIA_TYPES, canonicalise_url
 from tracehound.collect.extract_html import HtmlExtraction, extract_html
 from tracehound.collect.fetch import AccessMarkers
@@ -114,6 +115,7 @@ DOCUMENT_TYPES = (
     DocumentType("podcast", True, "a podcast episode"),
     DocumentType("opinion", True, "an opinion or comment piece"),
     DocumentType("liveblog", True, "a live blog"),
+    DocumentType("linked_page", False, "an incidental linked page such as a market quote"),
     DocumentType("primary", False, "a primary document (filing, statement, dataset) cited by coverage"),
 )
 _TYPE_NAMES = frozenset(t.name for t in DOCUMENT_TYPES)
@@ -557,6 +559,8 @@ _SHARED_KEYS = frozenset({"key", "name", "adapter", "kind", "region", "domains",
 def document_type(url: str, profile: SourceProfile) -> str:
     """``primary`` for a press office; else the first ``[types]`` entry whose URL substring occurs in ``url``;
     ``story`` otherwise."""
+    if is_quote_page(url):
+        return "linked_page"
     if profile.kind in PRIMARY_KINDS:
         return "primary"
     types = profile.adapter_section.get("types", {}) or {}

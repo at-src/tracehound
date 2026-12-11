@@ -48,6 +48,12 @@ def default_extract(result: FetchResult, window: Window) -> tuple[str, str | Non
     return (title, None) if title else None
 
 
+def is_quote_page(url: str) -> bool:
+    """Yahoo Finance uses /quote/ for instrument pages and /news/ for stories."""
+    parts = urlsplit(url)
+    return parts.hostname == "finance.yahoo.com" and parts.path.startswith("/quote/")
+
+
 def host_of(url_or_host: str) -> str:
     """The lowercased host of a URL (or a bare host) without a leading ``www.``."""
     text = url_or_host.strip()

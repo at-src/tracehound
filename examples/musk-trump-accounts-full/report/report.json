@@ -40,59 +40,95 @@
     },
     {
       "details": [
-        "x.com was cited by 16 of 100 stories (16%), on partial data, with 108 of 3818 stories (3%) read in full."
+        "x.com was cited by 16 of 90 stories (18%), on partial data, with 108 of 3818 stories (3%) read in full."
       ],
       "figures": {
         "citing": {
-          "base": 100,
+          "base": 90,
           "base_field": "counted",
           "count": 16,
           "field": "citing",
           "noun": "documents",
           "params": {
+            "excluded": [
+              "d-47ed91b6f7b61a00",
+              "d-4a23e86b0ec9fad9",
+              "d-559001e53b8d92f7",
+              "d-64c8e575a883de61",
+              "d-65753a32a96a8ce2",
+              "d-673cd9a2d9c277e1",
+              "d-6cd00700f73eccfc",
+              "d-8658a91bc7fae773",
+              "d-9f2713bc1fa1c24a",
+              "d-a849f7c03714bb51"
+            ],
             "limit": 1000000000
           },
-          "percent": 16,
-          "query": "source_citation_share",
-          "text": "16 of 100 stories (16%)"
+          "percent": 18,
+          "query": "news_source_share",
+          "text": "16 of 90 stories (18%)"
         }
       },
       "key": "most_cited",
       "partial_data": true,
       "section": "ranking.source_citation_share",
-      "title": "The outlet cited by the most stories"
+      "title": "The external domain cited by the most stories"
     },
     {
       "details": [
-        "\"State Street SPDR Portfolio S&P 1500 Composite Stock Market ETF (SPTM) Stock Price, News, Quote & History\" from Yahoo Finance is reached along citations by 9 of 99 other stories (9%), on partial data, with 108 of 3818 stories (3%) read in full.",
-        "3 of 99 other stories (3%) cite it directly, on partial data, with 108 of 3818 stories (3%) read in full."
+        "\"Trump Accounts are here. This is how the new savings program for America's kids works.\" from Business Insider is reached along citations by 6 of 89 other stories (7%), on partial data, with 108 of 3818 stories (3%) read in full.",
+        "5 of 89 other stories (6%) cite it directly, on partial data, with 108 of 3818 stories (3%) read in full."
       ],
       "figures": {
         "direct": {
-          "base": 99,
+          "base": 89,
           "base_field": "others",
-          "count": 3,
+          "count": 5,
           "field": "direct",
           "noun": "documents",
           "params": {
+            "excluded": [
+              "d-47ed91b6f7b61a00",
+              "d-4a23e86b0ec9fad9",
+              "d-559001e53b8d92f7",
+              "d-64c8e575a883de61",
+              "d-65753a32a96a8ce2",
+              "d-673cd9a2d9c277e1",
+              "d-6cd00700f73eccfc",
+              "d-8658a91bc7fae773",
+              "d-9f2713bc1fa1c24a",
+              "d-a849f7c03714bb51"
+            ],
             "limit": 1000000000
           },
-          "percent": 3,
-          "query": "reach",
-          "text": "3 of 99 other stories (3%)"
+          "percent": 6,
+          "query": "editorial_reach",
+          "text": "5 of 89 other stories (6%)"
         },
         "total": {
-          "base": 99,
+          "base": 89,
           "base_field": "others",
-          "count": 9,
+          "count": 6,
           "field": "total",
           "noun": "documents",
           "params": {
+            "excluded": [
+              "d-47ed91b6f7b61a00",
+              "d-4a23e86b0ec9fad9",
+              "d-559001e53b8d92f7",
+              "d-64c8e575a883de61",
+              "d-65753a32a96a8ce2",
+              "d-673cd9a2d9c277e1",
+              "d-6cd00700f73eccfc",
+              "d-8658a91bc7fae773",
+              "d-9f2713bc1fa1c24a",
+              "d-a849f7c03714bb51"
+            ],
             "limit": 1000000000
           },
-          "percent": 9,
-          "query": "reach",
-          "text": "9 of 99 other stories (9%)"
+          "percent": 7,
+          "query": "editorial_reach",
+          "text": "6 of 89 other stories (7%)"
         }
       },
       "key": "largest_reach",
@@ -108817,1241 +108853,1605 @@
         "source_citation_share": {
           "base": "counted",
           "params": {
+            "excluded": [
+              "d-47ed91b6f7b61a00",
+              "d-4a23e86b0ec9fad9",
+              "d-559001e53b8d92f7",
+              "d-64c8e575a883de61",
+              "d-65753a32a96a8ce2",
+              "d-673cd9a2d9c277e1",
+              "d-6cd00700f73eccfc",
+              "d-8658a91bc7fae773",
+              "d-9f2713bc1fa1c24a",
+              "d-a849f7c03714bb51"
+            ],
             "limit": 1000000000
           },
-          "query": "source_citation_share",
+          "query": "news_source_share",
           "rows": [
             {
               "citing": 16,
-              "counted": 100,
+              "counted": 90,
               "in_corpus": false,
               "key": "site_x_com",
-              "name": "x.com"
+              "kind": "site",
+              "name": "x.com",
+              "source_class": "external domain"
             },
             {
               "citing": 10,
-              "counted": 100,
+              "counted": 90,
               "in_corpus": false,
               "key": "site_trumpaccounts_gov",
-              "name": "trumpaccounts.gov"
+              "kind": "primary",
+              "name": "trumpaccounts.gov",
+              "source_class": "source"
             },
             {
               "citing": 9,
-              "counted": 100,
+              "counted": 90,
               "in_corpus": false,
               "key": "site_irs_gov",
-              "name": "irs.gov"
+              "kind": "primary",
+              "name": "irs.gov",
+              "source_class": "source"
             },
             {
               "citing": 7,
-              "counted": 100,
+              "counted": 90,
               "in_corpus": false,
               "key": "site_nytimes_com",
-              "name": "nytimes.com"
+              "kind": "site",
+              "name": "nytimes.com",
+              "source_class": "external domain"
             },
             {
               "citing": 7,
-              "counted": 100,
+              "counted": 90,
               "in_corpus": false,
               "key": "site_whitehouse_gov",
-              "name": "whitehouse.gov"
+              "kind": "primary",
+              "name": "whitehouse.gov",
+              "source_class": "source"
             },
             {
               "citing": 5,
-              "counted": 100,
+              "counted": 90,
               "in_corpus": false,
               "key": "site_ir_spacex_com",
-              "name": "ir.spacex.com"
+              "kind": "primary",
+              "name": "ir.spacex.com",
+              "source_class": "source"
             },
             {
               "citing": 4,
-              "counted": 100,
+              "counted": 90,
               "in_corpus": true,
               "key": "cnbc_com",
-              "name": "CNBC"
+              "kind": "broadcaster",
+              "name": "CNBC",
+              "source_class": "source"
             },
             {
               "citing": 4,
-              "counted": 100,
+              "counted": 90,
               "in_corpus": false,
               "key": "reuters",
-              "name": "Reuters"
+              "kind": "news service",
+              "name": "Reuters",
+              "source_class": "source"
             },
             {
               "citing": 4,
-              "counted": 100,
+              "counted": 90,
               "in_corpus": false,
               "key": "site_sec_gov",
-              "name": "sec.gov"
+              "kind": "primary",
+              "name": "sec.gov",
+              "source_class": "source"
             },
             {
               "citing": 3,
-              "counted": 100,
+              "counted": 90,
               "in_corpus": false,
               "key": "bloomberg",
-              "name": "Bloomberg"
+              "kind": "news service",
+              "name": "Bloomberg",
+              "source_class": "source"
             },
             {
               "citing": 3,
-              "counted": 100,
+              "counted": 90,
               "in_corpus": false,
               "key": "site_google_com",
-              "name": "google.com"
+              "kind": "site",
+              "name": "google.com",
+              "source_class": "external domain"
             },
             {
               "citing": 3,
-              "counted": 100,
+              "counted": 90,
               "in_corpus": false,
               "key": "site_instagram_com",
-              "name": "instagram.com"
+              "kind": "site",
+              "name": "instagram.com",
+              "source_class": "external domain"
             },
             {
               "citing": 3,
-              "counted": 100,
+              "counted": 90,
               "in_corpus": false,
               "key": "site_youtube_com",
-              "name": "youtube.com"
+              "kind": "site",
+              "name": "youtube.com",
+              "source_class": "external domain"
             },
             {
               "citing": 3,
-              "counted": 100,
+              "counted": 90,
               "in_corpus": false,
               "key": "theguardian",
-              "name": "The Guardian"
+              "kind": "newspaper",
+              "name": "The Guardian",
+              "source_class": "source"
             },
             {
               "citing": 3,
-              "counted": 100,
+              "counted": 90,
               "in_corpus": true,
               "key": "trumpaccount_com",
-              "name": "Trump Accounts"
+              "kind": "newspaper",
+              "name": "Trump Accounts",
+              "source_class": "source"
             },
             {
               "citing": 2,
-              "counted": 100,
+              "counted": 90,
               "in_corpus": true,
               "key": "abcnews_go_com",
-              "name": "ABC News"
+              "kind": "broadcaster",
+              "name": "ABC News",
+              "source_class": "source"
             },
             {
               "citing": 2,
-              "counted": 100,
+              "counted": 90,
               "in_corpus": false,
               "key": "ap",
-              "name": "Associated Press"
+              "kind": "news service",
+              "name": "Associated Press",
+              "source_class": "source"
             },
             {
               "citing": 2,
-              "counted": 100,
+              "counted": 90,
               "in_corpus": true,
               "key": "daliophilanthropies_org",
-              "name": "Dalio Philanthropies"
+              "kind": "newspaper",
+              "name": "Dalio Philanthropies",
+              "source_class": "source"
             },
             {
               "citing": 2,
-              "counted": 100,
+              "counted": 90,
               "in_corpus": true,
               "key": "foxbusiness_com",
-              "name": "Fox Business"
+              "kind": "broadcaster",
+              "name": "Fox Business",
+              "source_class": "source"
             },
             {
               "citing": 2,
-              "counted": 100,
+              "counted": 90,
               "in_corpus": true,
               "key": "foxnews_com",
-              "name": "Fox News"
+              "kind": "broadcaster",
+              "name": "Fox News",
+              "source_class": "source"
             },
             {
               "citing": 2,
-              "counted": 100,
+              "counted": 90,
               "in_corpus": true,
               "key": "ft_com",
-              "name": "Financial Times"
+              "kind": "newspaper",
+              "name": "Financial Times",
+              "source_class": "source"
             },
             {
               "citing": 2,
-              "counted": 100,
+              "counted": 90,
               "in_corpus": true,
               "key": "investamerica_org",
-              "name": "Invest America"
+              "kind": "newspaper",
+              "name": "Invest America",
+              "source_class": "source"
             },
             {
               "citing": 2,
-              "counted": 100,
+              "counted": 90,
               "in_corpus": false,
               "key": "site_booker_senate_gov",
-              "name": "booker.senate.gov"
+              "kind": "primary",
+              "name": "booker.senate.gov",
+              "source_class": "source"
             },
             {
               "citing": 2,
-              "counted": 100,
+              "counted": 90,
               "in_corpus": false,
               "key": "site_federalregister_gov",
-              "name": "federalregister.gov"
+              "kind": "primary",
+              "name": "federalregister.gov",
+              "source_class": "source"
             },
             {
               "citing": 2,
-              "counted": 100,
+              "counted": 90,
               "in_corpus": false,
               "key": "site_home_treasury_gov",
-              "name": "home.treasury.gov"
+              "kind": "primary",
+              "name": "home.treasury.gov",
+              "source_class": "source"
             },
             {
               "citing": 2,
-              "counted": 100,
+              "counted": 90,
               "in_corpus": false,
               "key": "site_oag_state_va_us",
-              "name": "oag.state.va.us"
+              "kind": "site",
+              "name": "oag.state.va.us",
+              "source_class": "external domain"
             },
             {
               "citing": 2,
-              "counted": 100,
+              "counted": 90,
               "in_corpus": false,
               "key": "site_sanders_senate_gov",
-              "name": "sanders.senate.gov"
+              "kind": "primary",
+              "name": "sanders.senate.gov",
+              "source_class": "source"
             },
             {
               "citing": 2,
-              "counted": 100,
+              "counted": 90,
               "in_corpus": false,
               "key": "site_twitter_com",
-              "name": "twitter.com"
+              "kind": "site",
+              "name": "twitter.com",
+              "source_class": "external domain"
             },
             {
               "citing": 2,
-              "counted": 100,
+              "counted": 90,
               "in_corpus": false,
               "key": "site_wsj_com",
-              "name": "wsj.com"
+              "kind": "site",
+              "name": "wsj.com",
+              "source_class": "external domain"
             },
             {
               "citing": 2,
-              "counted": 100,
+              "counted": 90,
               "in_corpus": true,
               "key": "techcrunch_com",
-              "name": "TechCrunch"
+              "kind": "magazine",
+              "name": "TechCrunch",
+              "source_class": "source"
             },
             {
               "citing": 2,
-              "counted": 100,
+              "counted": 90,
               "in_corpus": true,
               "key": "thehill_com",
-              "name": "The Hill"
+              "kind": "newspaper",
+              "name": "The Hill",
+              "source_class": "source"
             },
             {
               "citing": 1,
-              "counted": 100,
+              "counted": 90,
               "in_corpus": true,
               "key": "247wallst_com",
-              "name": "24/7 Wall St."
+              "kind": "newspaper",
+              "name": "24/7 Wall St.",
+              "source_class": "source"
             },
             {
               "citing": 1,
-              "counted": 100,
+              "counted": 90,
               "in_corpus": true,
               "key": "cbpp_org",
-              "name": "cbpp.org"
+              "kind": "newspaper",
+              "name": "cbpp.org",
+              "source_class": "source"
             },
             {
               "citing": 1,
-              "counted": 100,
+              "counted": 90,
               "in_corpus": true,
               "key": "cbsnews_com",
-              "name": "CBS News"
+              "kind": "broadcaster",
+              "name": "CBS News",
+              "source_class": "source"
             },
             {
               "citing": 1,
-              "counted": 100,
+              "counted": 90,
               "in_corpus": true,
               "key": "cnn_com",
-              "name": "CNN"
+              "kind": "broadcaster",
+              "name": "CNN",
+              "source_class": "source"
             },
             {
               "citing": 1,
-              "counted": 100,
+              "counted": 90,
               "in_corpus": true,
               "key": "crfb_org",
-              "name": "Committee for a Responsible Federal Budget"
+              "kind": "newspaper",
+              "name": "Committee for a Responsible Federal Budget",
+              "source_class": "source"
             },
             {
               "citing": 1,
-              "counted": 100,
+              "counted": 90,
               "in_corpus": true,
               "key": "electrek_co",
-              "name": "Electrek"
+              "kind": "newspaper",
+              "name": "Electrek",
+              "source_class": "source"
             },
             {
               "citing": 1,
-              "counted": 100,
+              "counted": 90,
               "in_corpus": true,
               "key": "finance_yahoo_com",
-              "name": "Yahoo Finance"
+              "kind": "newspaper",
+              "name": "Yahoo Finance",
+              "source_class": "source"
             },
             {
               "citing": 1,
-              "counted": 100,
+              "counted": 90,
               "in_corpus": true,
               "key": "fortune_com",
-              "name": "Fortune"
+              "kind": "magazine",
+              "name": "Fortune",
+              "source_class": "source"
             },
             {
               "citing": 1,
-              "counted": 100,
+              "counted": 90,
               "in_corpus": true,
               "key": "gameinformer_com",
-              "name": "Game Informer"
+              "kind": "newspaper",
+              "name": "Game Informer",
+              "source_class": "source"
             },
             {
               "citing": 1,
-              "counted": 100,
+              "counted": 90,
               "in_corpus": true,
               "key": "independent_co_uk",
-              "name": "The Independent"
+              "kind": "newspaper",
+              "name": "The Independent",
+              "source_class": "source"
             },
             {
               "citing": 1,
-              "counted": 100,
+              "counted": 90,
               "in_corpus": true,
               "key": "kffhealthnews_org",
-              "name": "KFF Health News"
+              "kind": "newspaper",
+              "name": "KFF Health News",
+              "source_class": "source"
             },
             {
               "citing": 1,
-              "counted": 100,
+              "counted": 90,
               "in_corpus": true,
               "key": "micron_com",
-              "name": "Micron Technology"
+              "kind": "newspaper",
+              "name": "Micron Technology",
+              "source_class": "source"
             },
             {
               "citing": 1,
-              "counted": 100,
+              "counted": 90,
               "in_corpus": true,
               "key": "mlive_com",
-              "name": "mlive.com"
+              "kind": "newspaper",
+              "name": "mlive.com",
+              "source_class": "source"
             },
             {
               "citing": 1,
-              "counted": 100,
+              "counted": 90,
               "in_corpus": true,
               "key": "nbcnews_com",
-              "name": "NBC News"
+              "kind": "broadcaster",
+              "name": "NBC News",
+              "source_class": "source"
             },
             {
               "citing": 1,
-              "counted": 100,
+              "counted": 90,
               "in_corpus": true,
               "key": "newsweek_com",
-              "name": "Newsweek"
+              "kind": "magazine",
+              "name": "Newsweek",
+              "source_class": "source"
             },
             {
               "citing": 1,
-              "counted": 100,
+              "counted": 90,
               "in_corpus": true,
               "key": "nvidianews_nvidia_com",
-              "name": "NVIDIA Newsroom"
+              "kind": "newspaper",
+              "name": "NVIDIA Newsroom",
+              "source_class": "source"
             },
             {
               "citing": 1,
-              "counted": 100,
+              "counted": 90,
               "in_corpus": false,
               "key": "site_2021_2025_state_gov",
-              "name": "2021-2025.state.gov"
+              "kind": "primary",
+              "name": "2021-2025.state.gov",
+              "source_class": "source"
             },
             {
               "citing": 1,
-              "counted": 100,
+              "counted": 90,
               "in_corpus": false,
               "key": "site_abc7_com",
-              "name": "abc7.com"
+              "kind": "site",
+              "name": "abc7.com",
+              "source_class": "external domain"
             },
             {
               "citing": 1,
-              "counted": 100,
+              "counted": 90,
               "in_corpus": false,
               "key": "site_abc_net_au",
-              "name": "abc.net.au"
+              "kind": "site",
+              "name": "abc.net.au",
+              "source_class": "external domain"
             },
             {
               "citing": 1,
-              "counted": 100,
+              "counted": 90,
               "in_corpus": false,
               "key": "site_abcnews4_com",
-              "name": "abcnews4.com"
+              "kind": "site",
+              "name": "abcnews4.com",
+              "source_class": "external domain"
             },
             {
               "citing": 1,
-              "counted": 100,
+              "counted": 90,
               "in_corpus": false,
               "key": "site_acf_gov",
-              "name": "acf.gov"
+              "kind": "primary",
+              "name": "acf.gov",
+              "source_class": "source"
             },
             {
               "citing": 1,
-              "counted": 100,
+              "counted": 90,
               "in_corpus": false,
               "key": "site_acquired_fm",
-              "name": "acquired.fm"
+              "kind": "site",
+              "name": "acquired.fm",
+              "source_class": "external domain"
             },
             {
               "citing": 1,
-              "counted": 100,
+              "counted": 90,
               "in_corpus": false,
               "key": "site_alfredapp_com",
-              "name": "alfredapp.com"
+              "kind": "site",
+              "name": "alfredapp.com",
+              "source_class": "external domain"
             },
             {
               "citing": 1,
-              "counted": 100,
+              "counted": 90,
               "in_corpus": false,
               "key": "site_americamagazine_org",
-              "name": "americamagazine.org"
+              "kind": "site",
+              "name": "americamagazine.org",
+              "source_class": "external domain"
             },
             {
               "citing": 1,
-              "counted": 100,
+              "counted": 90,
               "in_corpus": false,
               "key": "site_api_fool_com",
-              "name": "api.fool.com"
+              "kind": "site",
+              "name": "api.fool.com",
+              "source_class": "external domain"
             },
             {
               "citing": 1,
-              "counted": 100,
+              "counted": 90,
               "in_corpus": false,
               "key": "site_apple_sjv_io",
-              "name": "apple.sjv.io"
+              "kind": "site",
+              "name": "apple.sjv.io",
+              "source_class": "external domain"
             },
             {
               "citing": 1,
-              "counted": 100,
+              "counted": 90,
               "in_corpus": false,
               "key": "site_batimes_com_ar",
-              "name": "batimes.com.ar"
+              "kind": "site",
+              "name": "batimes.com.ar",
+              "source_class": "external domain"
             },
             {
               "citing": 1,
-              "counted": 100,
+              "counted": 90,
               "in_corpus": false,
               "key": "site_berkshirehathaway_com",
-              "name": "berkshirehathaway.com"
+              "kind": "site",
+              "name": "berkshirehathaway.com",
+              "source_class": "external domain"
             },
             {
               "citing": 1,
-              "counted": 100,
+              "counted": 90,
               "in_corpus": false,
               "key": "site_blog_google",
-              "name": "blog.google"
+              "kind": "site",
+              "name": "blog.google",
+              "source_class": "external domain"
             },
             {
               "citing": 1,
-              "counted": 100,
+              "counted": 90,
               "in_corpus": false,
               "key": "site_bsky_app",
-              "name": "bsky.app"
+              "kind": "site",
+              "name": "bsky.app",
+              "source_class": "external domain"
             },
             {
               "citing": 1,
-              "counted": 100,
+              "counted": 90,
               "in_corpus": false,
               "key": "site_business_columbia_edu",
-              "name": "business.columbia.edu"
+              "kind": "site",
+              "name": "business.columbia.edu",
+              "source_class": "external domain"
             },
             {
               "citing": 1,
-              "counted": 100,
+              "counted": 90,
               "in_corpus": false,
               "key": "site_cdc_gov",
-              "name": "cdc.gov"
+              "kind": "primary",
+              "name": "cdc.gov",
+              "source_class": "source"
             },
             {
               "citing": 1,
-              "counted": 100,
+              "counted": 90,
               "in_corpus": false,
               "key": "site_clockwisetv_com",
-              "name": "clockwisetv.com"
+              "kind": "site",
+              "name": "clockwisetv.com",
+              "source_class": "external domain"
             },
             {
               "citing": 1,
-              "counted": 100,
+              "counted": 90,
               "in_corpus": false,
               "key": "site_coindesk_com",
-              "name": "coindesk.com"
+              "kind": "site",
+              "name": "coindesk.com",
+              "source_class": "external domain"
             },
             {
               "citing": 1,
-              "counted": 100,
+              "counted": 90,
               "in_corpus": false,
               "key": "site_congress_gov",
-              "name": "congress.gov"
+              "kind": "primary",
+              "name": "congress.gov",
+              "source_class": "source"
             },
             {
               "citing": 1,
-              "counted": 100,
+              "counted": 90,
               "in_corpus": false,
               "key": "site_cuvave_com",
-              "name": "cuvave.com"
+              "kind": "site",
+              "name": "cuvave.com",
+              "source_class": "external domain"
             },
             {
               "citing": 1,
-              "counted": 100,
+              "counted": 90,
               "in_corpus": false,
               "key": "site_decrypt_co",
-              "name": "decrypt.co"
+              "kind": "site",
+              "name": "decrypt.co",
+              "source_class": "external domain"
             },
             {
               "citing": 1,
-              "counted": 100,
+              "counted": 90,
               "in_corpus": false,
               "key": "site_democracynow_org",
-              "name": "democracynow.org"
+              "kind": "site",
+              "name": "democracynow.org",
+              "source_class": "external domain"
             },
             {
               "citing": 1,
-              "counted": 100,
+              "counted": 90,
               "in_corpus": false,
               "key": "site_devex_com",
-              "name": "devex.com"
+              "kind": "site",
+              "name": "devex.com",
+              "source_class": "external domain"
             },
             {
               "citing": 1,
-              "counted": 100,
+              "counted": 90,
               "in_corpus": false,
               "key": "site_doi_org",
-              "name": "doi.org"
+              "kind": "site",
+              "name": "doi.org",
+              "source_class": "external domain"
             },
             {
               "citing": 1,
-              "counted": 100,
+              "counted": 90,
               "in_corpus": false,
               "key": "site_doj_state_or_us",
-              "name": "doj.state.or.us"
+              "kind": "site",
+              "name": "doj.state.or.us",
+              "source_class": "external domain"
             },
             {
               "citing": 1,
-              "counted": 100,
+              "counted": 90,
               "in_corpus": false,
               "key": "site_dw_com",
-              "name": "dw.com"
+              "kind": "site",
+              "name": "dw.com",
+              "source_class": "external domain"
             },
             {
               "citing": 1,
-              "counted": 100,
+              "counted": 90,
               "in_corpus": false,
               "key": "site_ea_com",
-              "name": "ea.com"
+              "kind": "site",
+              "name": "ea.com",
+              "source_class": "external domain"
             },
             {
               "citing": 1,
-              "counted": 100,
+              "counted": 90,
               "in_corpus": false,
               "key": "site_ebsco_com",
-              "name": "ebsco.com"
+              "kind": "site",
+              "name": "ebsco.com",
+              "source_class": "external domain"
             },
             {
               "citing": 1,
-              "counted": 100,
+              "counted": 90,
               "in_corpus": false,
               "key": "site_economist_com",
-              "name": "economist.com"
+              "kind": "site",
+              "name": "economist.com",
+              "source_class": "external domain"
             },
             {
               "citing": 1,
-              "counted": 100,
+              "counted": 90,
               "in_corpus": false,
               "key": "site_edits_instagram_com",
-              "name": "edits.instagram.com"
+              "kind": "site",
+              "name": "edits.instagram.com",
+              "source_class": "external domain"
             },
             {
               "citing": 1,
-              "counted": 100,
+              "counted": 90,
               "in_corpus": false,
               "key": "site_en_wikipedia_org",
-              "name": "en.wikipedia.org"
+              "kind": "site",
+              "name": "en.wikipedia.org",
+              "source_class": "external domain"
             },
             {
               "citing": 1,
-              "counted": 100,
+              "counted": 90,
               "in_corpus": false,
               "key": "site_engineering_oregonstate_edu",
-              "name": "engineering.oregonstate.edu"
+              "kind": "site",
+              "name": "engineering.oregonstate.edu",
+              "source_class": "external domain"
             },
             {
               "citing": 1,
-              "counted": 100,
+              "counted": 90,
               "in_corpus": false,
               "key": "site_everycrsreport_com",
-              "name": "everycrsreport.com"
+              "kind": "site",
+              "name": "everycrsreport.com",
+              "source_class": "external domain"
             },
             {
               "citing": 1,
-              "counted": 100,
+              "counted": 90,
               "in_corpus": false,
               "key": "site_faa_gov",
-              "name": "faa.gov"
+              "kind": "primary",
+              "name": "faa.gov",
+              "source_class": "source"
             },
             {
               "citing": 1,
-              "counted": 100,
+              "counted": 90,
               "in_corpus": false,
               "key": "site_factcheck_org",
-              "name": "factcheck.org"
+              "kind": "site",
+              "name": "factcheck.org",
+              "source_class": "external domain"
             },
             {
               "citing": 1,
-              "counted": 100,
+              "counted": 90,
               "in_corpus": false,
               "key": "site_fool_com",
-              "name": "fool.com"
+              "kind": "site",
+              "name": "fool.com",
+              "source_class": "external domain"
             },
             {
               "citing": 1,
-              "counted": 100,
+              "counted": 90,
               "in_corpus": false,
               "key": "site_forbes_com",
-              "name": "forbes.com"
+              "kind": "site",
+              "name": "forbes.com",
+              "source_class": "external domain"
             },
             {
               "citing": 1,
-              "counted": 100,
+              "counted": 90,
               "in_corpus": false,
               "key": "site_foreign_senate_gov",
-              "name": "foreign.senate.gov"
+              "kind": "primary",
+              "name": "foreign.senate.gov",
+              "source_class": "source"
             },
             {
               "citing": 1,
-              "counted": 100,
+              "counted": 90,
               "in_corpus": false,
               "key": "site_gatesfoundation_org",
-              "name": "gatesfoundation.org"
+              "kind": "site",
+              "name": "gatesfoundation.org",
+              "source_class": "external domain"
             },
             {
               "citing": 1,
-              "counted": 100,
+              "counted": 90,
               "in_corpus": false,
               "key": "site_geekwire_com",
-              "name": "geekwire.com"
+              "kind": "site",
+              "name": "geekwire.com",
+              "source_class": "external domain"
             },
             {
               "citing": 1,
-              "counted": 100,
+              "counted": 90,
               "in_corpus": false,
               "key": "site_getbrick_com",
-              "name": "getbrick.com"
+              "kind": "site",
+              "name": "getbrick.com",
+              "source_class": "external domain"
             },
             {
               "citing": 1,
-              "counted": 100,
+              "counted": 90,
               "in_corpus": false,
               "key": "site_go_skimresources_com",
-              "name": "go.skimresources.com"
+              "kind": "site",
+              "name": "go.skimresources.com",
+              "source_class": "external domain"
             },
             {
               "citing": 1,
-              "counted": 100,
+              "counted": 90,
               "in_corpus": false,
               "key": "site_goldmansachs_com",
-              "name": "goldmansachs.com"
+              "kind": "site",
+              "name": "goldmansachs.com",
+              "source_class": "external domain"
             },
             {
               "citing": 1,
-              "counted": 100,
+              "counted": 90,
               "in_corpus": false,
               "key": "site_gov_ca_gov",
-              "name": "gov.ca.gov"
+              "kind": "primary",
+              "name": "gov.ca.gov",
+              "source_class": "source"
             },
             {
               "citing": 1,
-              "counted": 100,
+              "counted": 90,
               "in_corpus": false,
               "key": "site_governor_hawaii_gov",
-              "name": "governor.hawaii.gov"
+              "kind": "primary",
+              "name": "governor.hawaii.gov",
+              "source_class": "source"
             },
             {
               "citing": 1,
-              "counted": 100,
+              "counted": 90,
               "in_corpus": false,
               "key": "site_help_x_com",
-              "name": "help.x.com"
+              "kind": "site",
+              "name": "help.x.com",
+              "source_class": "external domain"
             },
             {
               "citing": 1,
-              "counted": 100,
+              "counted": 90,
               "in_corpus": false,
               "key": "site_heritage_org",
-              "name": "heritage.org"
+              "kind": "site",
+              "name": "heritage.org",
+              "source_class": "external domain"
             },
             {
               "citing": 1,
-              "counted": 100,
+              "counted": 90,
               "in_corpus": false,
               "key": "site_imdb_com",
-              "name": "imdb.com"
+              "kind": "site",
+              "name": "imdb.com",
+              "source_class": "external domain"
             },
             {
               "citing": 1,
-              "counted": 100,
+              "counted": 90,
               "in_corpus": false,
               "key": "site_inaturalist_org",
-              "name": "inaturalist.org"
+              "kind": "site",
+              "name": "inaturalist.org",
+              "source_class": "external domain"
             },
             {
               "citing": 1,
-              "counted": 100,
+              "counted": 90,
               "in_corpus": false,
               "key": "site_inc_com",
-              "name": "inc.com"
+              "kind": "site",
+              "name": "inc.com",
+              "source_class": "external domain"
             },
             {
               "citing": 1,
-              "counted": 100,
+              "counted": 90,
               "in_corpus": false,
               "key": "site_indystar_com",
-              "name": "indystar.com"
+              "kind": "site",
+              "name": "indystar.com",
+              "source_class": "external domain"
             },
             {
               "citing": 1,
-              "counted": 100,
+              "counted": 90,
               "in_corpus": false,
               "key": "site_investopedia_com",
-              "name": "investopedia.com"
+              "kind": "site",
+              "name": "investopedia.com",
+              "source_class": "external domain"
             },
             {
               "citing": 1,
-              "counted": 100,
+              "counted": 90,
               "in_corpus": false,
               "key": "site_ir_tesla_com",
-              "name": "ir.tesla.com"
+              "kind": "primary",
+              "name": "ir.tesla.com",
+              "source_class": "source"
             },
             {
               "citing": 1,
-              "counted": 100,
+              "counted": 90,
               "in_corpus": false,
               "key": "site_irishtimes_com",
-              "name": "irishtimes.com"
+              "kind": "site",
+              "name": "irishtimes.com",
+              "source_class": "external domain"
             },
             {
               "citing": 1,
-              "counted": 100,
+              "counted": 90,
               "in_corpus": false,
               "key": "site_jonronson_com",
-              "name": "jonronson.com"
+              "kind": "site",
+              "name": "jonronson.com",
+              "source_class": "external domain"
             },
             {
               "citing": 1,
-              "counted": 100,
+              "counted": 90,
               "in_corpus": false,
               "key": "site_justice_gov",
-              "name": "justice.gov"
+              "kind": "primary",
+              "name": "justice.gov",
+              "source_class": "source"
             },
             {
               "citing": 1,
-              "counted": 100,
+              "counted": 90,
               "in_corpus": false,
               "key": "site_kff_org",
-              "name": "kff.org"
+              "kind": "site",
+              "name": "kff.org",
+              "source_class": "external domain"
             },
             {
               "citing": 1,
-              "counted": 100,
+              "counted": 90,
               "in_corpus": false,
               "key": "site_kgun9_com",
-              "name": "kgun9.com"
+              "kind": "site",
+              "name": "kgun9.com",
+              "source_class": "external domain"
             },
             {
               "citing": 1,
-              "counted": 100,
+              "counted": 90,
               "in_corpus": false,
               "key": "site_kickstarter_com",
-              "name": "kickstarter.com"
+              "kind": "site",
+              "name": "kickstarter.com",
+              "source_class": "external domain"
             },
             {
               "citing": 1,
-              "counted": 100,
+              "counted": 90,
               "in_corpus": false,
               "key": "site_law_uchicago_edu",
-              "name": "law.uchicago.edu"
+              "kind": "site",
+              "name": "law.uchicago.edu",
+              "source_class": "external domain"
             },
             {
               "citing": 1,
-              "counted": 100,
+              "counted": 90,
               "in_corpus": false,
               "key": "site_leverageshares_com",
-              "name": "leverageshares.com"
+              "kind": "site",
+              "name": "leverageshares.com",
+              "source_class": "external domain"
             },
             {
               "citing": 1,
-              "counted": 100,
+              "counted": 90,
               "in_corpus": false,
               "key": "site_linkedin_com",
-              "name": "linkedin.com"
+              "kind": "site",
+              "name": "linkedin.com",
+              "source_class": "external domain"
             },
             {
               "citing": 1,
-              "counted": 100,
+              "counted": 90,
               "in_corpus": false,
               "key": "site_magazine_atavist_com",
-              "name": "magazine.atavist.com"
+              "kind": "site",
+              "name": "magazine.atavist.com",
+              "source_class": "external domain"
             },
             {
               "citing": 1,
-              "counted": 100,
+              "counted": 90,
               "in_corpus": false,
               "key": "site_nautil_us",
-              "name": "nautil.us"
+              "kind": "site",
+              "name": "nautil.us",
+              "source_class": "external domain"
             },
             {
               "citing": 1,
-              "counted": 100,
+              "counted": 90,
               "in_corpus": false,
               "key": "site_nbcmontana_com",
-              "name": "nbcmontana.com"
+              "kind": "site",
+              "name": "nbcmontana.com",
+              "source_class": "external domain"
             },
             {
               "citing": 1,
-              "counted": 100,
+              "counted": 90,
               "in_corpus": false,
               "key": "site_news_bloomberglaw_com",
-              "name": "news.bloomberglaw.com"
+              "kind": "site",
+              "name": "news.bloomberglaw.com",
+              "source_class": "external domain"
             },
             {
               "citing": 1,
-              "counted": 100,
+              "counted": 90,
               "in_corpus": false,
               "key": "site_news_oregonstate_edu",
-              "name": "news.oregonstate.edu"
+              "kind": "site",
+              "name": "news.oregonstate.edu",
+              "source_class": "external domain"
             },
             {
               "citing": 1,
-              "counted": 100,
+              "counted": 90,
               "in_corpus": false,
               "key": "site_newstalkzb_co_nz",
-              "name": "newstalkzb.co.nz"
+              "kind": "site",
+              "name": "newstalkzb.co.nz",
+              "source_class": "external domain"
             },
             {
               "citing": 1,
-              "counted": 100,
+              "counted": 90,
               "in_corpus": false,
               "key": "site_npr_org",
-              "name": "npr.org"
+              "kind": "site",
+              "name": "npr.org",
+              "source_class": "external domain"
             },
             {
               "citing": 1,
-              "counted": 100,
+              "counted": 90,
               "in_corpus": false,
               "key": "site_nwcatholic_org",
-              "name": "nwcatholic.org"
+              "kind": "site",
+              "name": "nwcatholic.org",
+              "source_class": "external domain"
             },
             {
               "citing": 1,
-              "counted": 100,
+              "counted": 90,
               "in_corpus": false,
               "key": "site_oig_ssa_gov",
-              "name": "oig.ssa.gov"
+              "kind": "primary",
+              "name": "oig.ssa.gov",
+              "source_class": "source"
             },
             {
               "citing": 1,
-              "counted": 100,
+              "counted": 90,
               "in_corpus": false,
               "key": "site_onedell_com",
-              "name": "onedell.com"
+              "kind": "site",
+              "name": "onedell.com",
+              "source_class": "external domain"
             },
             {
               "citing": 1,
-              "counted": 100,
+              "counted": 90,
               "in_corpus": false,
               "key": "site_papalencyclicals_net",
-              "name": "papalencyclicals.net"
+              "kind": "site",
+              "name": "papalencyclicals.net",
+              "source_class": "external domain"
             },
             {
               "citing": 1,
-              "counted": 100,
+              "counted": 90,
               "in_corpus": false,
               "key": "site_paulkedrosky_com",
-              "name": "paulkedrosky.com"
+              "kind": "site",
+              "name": "paulkedrosky.com",
+              "source_class": "external domain"
             },
             {
               "citing": 1,
-              "counted": 100,
+              "counted": 90,
               "in_corpus": false,
               "key": "site_pbs_org",
-              "name": "pbs.org"
+              "kind": "site",
+              "name": "pbs.org",
+              "source_class": "external domain"
             },
             {
               "citing": 1,
-              "counted": 100,
+              "counted": 90,
               "in_corpus": false,
               "key": "site_penguin_co_uk",
-              "name": "penguin.co.uk"
+              "kind": "site",
+              "name": "penguin.co.uk",
+              "source_class": "external domain"
             },
             {
               "citing": 1,
-              "counted": 100,
+              "counted": 90,
               "in_corpus": false,
               "key": "site_penguinrandomhouse_com",
-              "name": "penguinrandomhouse.com"
+              "kind": "site",
+              "name": "penguinrandomhouse.com",
+              "source_class": "external domain"
             },
             {
               "citing": 1,
-              "counted": 100,
+              "counted": 90,
               "in_corpus": false,
               "key": "site_planetfitness_com",
-              "name": "planetfitness.com"
+              "kind": "site",
+              "name": "planetfitness.com",
+              "source_class": "external domain"
             },
             {
               "citing": 1,
-              "counted": 100,
+              "counted": 90,
               "in_corpus": false,
               "key": "site_pmc_ncbi_nlm_nih_gov",
-              "name": "pmc.ncbi.nlm.nih.gov"
+              "kind": "primary",
+              "name": "pmc.ncbi.nlm.nih.gov",
+              "source_class": "source"
             },
             {
               "citing": 1,
-              "counted": 100,
+              "counted": 90,
               "in_corpus": false,
               "key": "site_podcasts_apple_com",
-              "name": "podcasts.apple.com"
+              "kind": "site",
+              "name": "podcasts.apple.com",
+              "source_class": "external domain"
             },
             {
               "citing": 1,
-              "counted": 100,
+              "counted": 90,
               "in_corpus": false,
               "key": "site_popsci_com",
-              "name": "popsci.com"
+              "kind": "site",
+              "name": "popsci.com",
+              "source_class": "external domain"
             },
             {
               "citing": 1,
-              "counted": 100,
+              "counted": 90,
               "in_corpus": false,
               "key": "site_profile_usatoday_com",
-              "name": "profile.usatoday.com"
+              "kind": "site",
+              "name": "profile.usatoday.com",
+              "source_class": "external domain"
             },
             {
               "citing": 1,
-              "counted": 100,
+              "counted": 90,
               "in_corpus": false,
               "key": "site_projects_propublica_org",
-              "name": "projects.propublica.org"
+              "kind": "site",
+              "name": "projects.propublica.org",
+              "source_class": "external domain"
             },
             {
               "citing": 1,
-              "counted": 100,
+              "counted": 90,
               "in_corpus": false,
               "key": "site_public_govdelivery_com",
-              "name": "public.govdelivery.com"
+              "kind": "site",
+              "name": "public.govdelivery.com",
+              "source_class": "external domain"
             },
             {
               "citing": 1,
-              "counted": 100,
+              "counted": 90,
               "in_corpus": false,
               "key": "site_public_inspection_federalregister_gov",
-              "name": "public-inspection.federalregister.gov"
+              "kind": "primary",
+              "name": "public-inspection.federalregister.gov",
+              "source_class": "source"
             },
             {
               "citing": 1,
-              "counted": 100,
+              "counted": 90,
               "in_corpus": false,
               "key": "site_pubmed_ncbi_nlm_nih_gov",
-              "name": "pubmed.ncbi.nlm.nih.gov"
+              "kind": "primary",
+              "name": "pubmed.ncbi.nlm.nih.gov",
+              "source_class": "source"
             },
             {
               "citing": 1,
-              "counted": 100,
+              "counted": 90,
               "in_corpus": false,
               "key": "site_qz_com",
-              "name": "qz.com"
+              "kind": "site",
+              "name": "qz.com",
+              "source_class": "external domain"
             },
             {
               "citing": 1,
-              "counted": 100,
+              "counted": 90,
               "in_corpus": false,
               "key": "site_readkit_app",
-              "name": "readkit.app"
+              "kind": "site",
+              "name": "readkit.app",
+              "source_class": "external domain"
             },
             {
               "citing": 1,
-              "counted": 100,
+              "counted": 90,
               "in_corpus": false,
               "key": "site_reason_com",
-              "name": "reason.com"
+              "kind": "site",
+              "name": "reason.com",
+              "source_class": "external domain"
             },
             {
               "citing": 1,
-              "counted": 100,
+              "counted": 90,
               "in_corpus": false,
               "key": "site_rnz_co_nz",
-              "name": "rnz.co.nz"
+              "kind": "site",
+              "name": "rnz.co.nz",
+              "source_class": "external domain"
             },
             {
               "citing": 1,
-              "counted": 100,
+              "counted": 90,
               "in_corpus": false,
               "key": "site_rockstargames_com",
-              "name": "rockstargames.com"
+              "kind": "site",
+              "name": "rockstargames.com",
+              "source_class": "external domain"
             },
             {
               "citing": 1,
-              "counted": 100,
+              "counted": 90,
               "in_corpus": false,
               "key": "site_rollcall_com",
-              "name": "rollcall.com"
+              "kind": "site",
+              "name": "rollcall.com",
+              "source_class": "external domain"
             },
             {
               "citing": 1,
-              "counted": 100,
+              "counted": 90,
               "in_corpus": false,
               "key": "site_runna_com",
-              "name": "runna.com"
+              "kind": "site",
+              "name": "runna.com",
+              "source_class": "external domain"
             },
             {
               "citing": 1,
-              "counted": 100,
+              "counted": 90,
               "in_corpus": false,
               "key": "site_sabercapital_com",
-              "name": "sabercapital.com"
+              "kind": "site",
+              "name": "sabercapital.com",
+              "source_class": "external domain"
             },
             {
               "citing": 1,
-              "counted": 100,
+              "counted": 90,
               "in_corpus": false,
               "key": "site_semafor_com",
-              "name": "semafor.com"
+              "kind": "site",
+              "name": "semafor.com",
+              "source_class": "external domain"
             },
             {
               "citing": 1,
-              "counted": 100,
+              "counted": 90,
               "in_corpus": false,
               "key": "site_sfstandard_com",
-              "name": "sfstandard.com"
+              "kind": "site",
+              "name": "sfstandard.com",
+              "source_class": "external domain"
             },
             {
               "citing": 1,
-              "counted": 100,
+              "counted": 90,
               "in_corpus": false,
               "key": "site_sherwood_news",
-              "name": "sherwood.news"
+              "kind": "site",
+              "name": "sherwood.news",
+              "source_class": "external domain"
             },
             {
               "citing": 1,
-              "counted": 100,
+              "counted": 90,
               "in_corpus": false,
               "key": "site_shop_trmnl_com",
-              "name": "shop.trmnl.com"
+              "kind": "site",
+              "name": "shop.trmnl.com",
+              "source_class": "external domain"
             },
             {
               "citing": 1,
-              "counted": 100,
+              "counted": 90,
               "in_corpus": false,
               "key": "site_shopping_yahoo_com",
-              "name": "shopping.yahoo.com"
+              "kind": "site",
+              "name": "shopping.yahoo.com",
+              "source_class": "external domain"
             },
             {
               "citing": 1,
-              "counted": 100,
+              "counted": 90,
               "in_corpus": false,
               "key": "site_simonandschuster_com",
-              "name": "simonandschuster.com"
+              "kind": "site",
+              "name": "simonandschuster.com",
+              "source_class": "external domain"
             },
             {
               "citing": 1,
-              "counted": 100,
+              "counted": 90,
               "in_corpus": false,
               "key": "site_space_com",
-              "name": "space.com"
+              "kind": "site",
+              "name": "space.com",
+              "source_class": "external domain"
             },
             {
               "citing": 1,
-              "counted": 100,
+              "counted": 90,
               "in_corpus": false,
               "key": "site_ssa_gov",
-              "name": "ssa.gov"
+              "kind": "primary",
+              "name": "ssa.gov",
+              "source_class": "source"
             },
             {
               "citing": 1,
-              "counted": 100,
+              "counted": 90,
               "in_corpus": false,
               "key": "site_stage_pep_web_org",
-              "name": "stage.pep-web.org"
+              "kind": "site",
+              "name": "stage.pep-web.org",
+              "source_class": "external domain"
             },
             {
               "citing": 1,
-              "counted": 100,
+              "counted": 90,
               "in_corpus": false,
               "key": "site_static_usatoday_com",
-              "name": "static.usatoday.com"
+              "kind": "site",
+              "name": "static.usatoday.com",
+              "source_class": "external domain"
             },
             {
               "citing": 1,
-              "counted": 100,
+              "counted": 90,
               "in_corpus": false,
               "key": "site_strava_com",
-              "name": "strava.com"
+              "kind": "site",
+              "name": "strava.com",
+              "source_class": "external domain"
             },
             {
               "citing": 1,
-              "counted": 100,
+              "counted": 90,
               "in_corpus": false,
               "key": "site_tachyonpublications_com",
-              "name": "tachyonpublications.com"
+              "kind": "site",
+              "name": "tachyonpublications.com",
+              "source_class": "external domain"
             },
             {
               "citing": 1,
-              "counted": 100,
+              "counted": 90,
               "in_corpus": false,
               "key": "site_take2games_com",
-              "name": "take2games.com"
+              "kind": "site",
+              "name": "take2games.com",
+              "source_class": "external domain"
             },
             {
               "citing": 1,
-              "counted": 100,
+              "counted": 90,
               "in_corpus": false,
               "key": "site_teenage_engineering",
-              "name": "teenage.engineering"
+              "kind": "site",
+              "name": "teenage.engineering",
+              "source_class": "external domain"
             },
             {
               "citing": 1,
-              "counted": 100,
+              "counted": 90,
               "in_corpus": false,
               "key": "site_thecatholicspirit_com",
-              "name": "thecatholicspirit.com"
+              "kind": "site",
+              "name": "thecatholicspirit.com",
+              "source_class": "external domain"
             },
             {
               "citing": 1,
-              "counted": 100,
+              "counted": 90,
               "in_corpus": false,
               "key": "site_theconversation_com",
-              "name": "theconversation.com"
+              "kind": "site",
+              "name": "theconversation.com",
+              "source_class": "external domain"
             },
             {
               "citing": 1,
-              "counted": 100,
+              "counted": 90,
               "in_corpus": false,
               "key": "site_themoviedb_org",
-              "name": "themoviedb.org"
+              "kind": "site",
+              "name": "themoviedb.org",
+              "source_class": "external domain"
             },
             {
               "citing": 1,
-              "counted": 100,
+              "counted": 90,
               "in_corpus": false,
               "key": "site_thetimes_com",
-              "name": "thetimes.com"
+              "kind": "site",
+              "name": "thetimes.com",
+              "source_class": "external domain"
             },
             {
               "citing": 1,
-              "counted": 100,
+              "counted": 90,
               "in_corpus": false,
               "key": "site_threads_com",
-              "name": "threads.com"
+              "kind": "site",
+              "name": "threads.com",
+              "source_class": "external domain"
             },
             {
               "citing": 1,
-              "counted": 100,
+              "counted": 90,
               "in_corpus": false,
               "key": "site_tomhovey_com_au",
-              "name": "tomhovey.com.au"
+              "kind": "site",
+              "name": "tomhovey.com.au",
+              "source_class": "external domain"
             },
             {
               "citing": 1,
-              "counted": 100,
+              "counted": 90,
               "in_corpus": false,
               "key": "site_torontolife_com",
-              "name": "torontolife.com"
+              "kind": "site",
+              "name": "torontolife.com",
+              "source_class": "external domain"
             },
             {
               "citing": 1,
-              "counted": 100,
+              "counted": 90,
               "in_corpus": false,
               "key": "site_transportation_gov",
-              "name": "transportation.gov"
+              "kind": "primary",
+              "name": "transportation.gov",
+              "source_class": "source"
             },
             {
               "citing": 1,
-              "counted": 100,
+              "counted": 90,
               "in_corpus": false,
               "key": "site_twiscan_com",
-              "name": "twiscan.com"
+              "kind": "site",
+              "name": "twiscan.com",
+              "source_class": "external domain"
             },
             {
               "citing": 1,
-              "counted": 100,
+              "counted": 90,
               "in_corpus": false,
               "key": "site_twz_com",
-              "name": "twz.com"
+              "kind": "site",
+              "name": "twz.com",
+              "source_class": "external domain"
             },
             {
               "citing": 1,
-              "counted": 100,
+              "counted": 90,
               "in_corpus": false,
               "key": "site_urban_org",
-              "name": "urban.org"
+              "kind": "site",
+              "name": "urban.org",
+              "source_class": "external domain"
             },
             {
               "citing": 1,
-              "counted": 100,
+              "counted": 90,
               "in_corpus": false,
               "key": "site_us_macmillan_com",
-              "name": "us.macmillan.com"
+              "kind": "site",
+              "name": "us.macmillan.com",
+              "source_class": "external domain"
             },
             {
               "citing": 1,
-              "counted": 100,
+              "counted": 90,
               "in_corpus": false,
               "key": "site_usaid_gov",
-              "name": "usaid.gov"
+              "kind": "primary",
+              "name": "usaid.gov",
+              "source_class": "source"
             },
             {
               "citing": 1,
-              "counted": 100,
+              "counted": 90,
               "in_corpus": false,
               "key": "site_usatoday_com",
-              "name": "usatoday.com"
+              "kind": "site",
+              "name": "usatoday.com",
+              "source_class": "external domain"
             },
             {
               "citing": 1,
-              "counted": 100,
+              "counted": 90,
               "in_corpus": false,
               "key": "site_washingtonexaminer_com",
-              "name": "washingtonexaminer.com"
+              "kind": "site",
+              "name": "washingtonexaminer.com",
+              "source_class": "external domain"
             },
             {
               "citing": 1,
-              "counted": 100,
+              "counted": 90,
               "in_corpus": false,
               "key": "site_whowantsthispod_com",
-              "name": "whowantsthispod.com"
+              "kind": "site",
+              "name": "whowantsthispod.com",
+              "source_class": "external domain"
             },
             {
               "citing": 1,
-              "counted": 100,
+              "counted": 90,
               "in_corpus": false,
               "key": "site_yahoo_com",
-              "name": "yahoo.com"
+              "kind": "site",
+              "name": "yahoo.com",
+              "source_class": "external domain"
             },
             {
               "citing": 1,
-              "counted": 100,
+              "counted": 90,
               "in_corpus": false,
               "key": "site_youtu_be",
-              "name": "youtu.be"
+              "kind": "site",
+              "name": "youtu.be",
+              "source_class": "external domain"
             },
             {
               "citing": 1,
-              "counted": 100,
+              "counted": 90,
               "in_corpus": false,
               "key": "site_zwly9k6z_r_us_east_1_awstrack_me",
-              "name": "zwly9k6z.r.us-east-1.awstrack.me"
+              "kind": "site",
+              "name": "zwly9k6z.r.us-east-1.awstrack.me",
+              "source_class": "external domain"
             },
             {
               "citing": 1,
-              "counted": 100,
+              "counted": 90,
               "in_corpus": true,
               "key": "theatlantic_com",
-              "name": "The Atlantic"
+              "kind": "magazine",
+              "name": "The Atlantic",
+              "source_class": "source"
             },
             {
               "citing": 1,
-              "counted": 100,
+              "counted": 90,
               "in_corpus": true,
               "key": "washingtonpost_com",
-              "name": "The Washington Post"
+              "kind": "newspaper",
+              "name": "The Washington Post",
+              "source_class": "source"
             }
           ]
         }
@@ -112332,6 +112732,18 @@
     "reach": {
       "base": "others",
       "params": {
+        "excluded": [
+          "d-47ed91b6f7b61a00",
+          "d-4a23e86b0ec9fad9",
+          "d-559001e53b8d92f7",
+          "d-64c8e575a883de61",
+          "d-65753a32a96a8ce2",
+          "d-673cd9a2d9c277e1",
+          "d-6cd00700f73eccfc",
+          "d-8658a91bc7fae773",
+          "d-9f2713bc1fa1c24a",
+          "d-a849f7c03714bb51"
+        ],
         "limit": 1000000000
       },
       "part": "reach",
@@ -112519,61 +112931,509 @@
               "sources": 3
             }
           ]
+        },
+        "linked_pages": {
+          "base": "base",
+          "params": {
+            "excluded": [
+              "d-47ed91b6f7b61a00",
+              "d-4a23e86b0ec9fad9",
+              "d-559001e53b8d92f7",
+              "d-64c8e575a883de61",
+              "d-65753a32a96a8ce2",
+              "d-673cd9a2d9c277e1",
+              "d-6cd00700f73eccfc",
+              "d-8658a91bc7fae773",
+              "d-9f2713bc1fa1c24a",
+              "d-a849f7c03714bb51"
+            ]
+          },
+          "query": "news_linked_pages",
+          "rows": [
+            {
+              "base": 90,
+              "citing": 3,
+              "headline": "State Street SPDR Portfolio S&P 1500 Composite Stock Market ETF (SPTM) Stock Price, News, Quote & History",
+              "id": "d-4a23e86b0ec9fad9",
+              "record_class": "linked page",
+              "url": "https://finance.yahoo.com/quote/SPTM"
+            },
+            {
+              "base": 90,
+              "citing": 3,
+              "headline": "Vanguard Morningstar Total Stock Market ETF (VTI) Stock Price, News, Quote & History",
+              "id": "d-64c8e575a883de61",
+              "record_class": "linked page",
+              "url": "https://finance.yahoo.com/quote/VTI"
+            },
+            {
+              "base": 90,
+              "citing": 3,
+              "headline": "iShares Core S&P 500 ETF (IVV) Stock Price, News, Quote & History",
+              "id": "d-65753a32a96a8ce2",
+              "record_class": "linked page",
+              "url": "https://finance.yahoo.com/quote/IVV"
+            },
+            {
+              "base": 90,
+              "citing": 2,
+              "headline": "iShares Core S&P Total U.S. Stock Market ETF (ITOT) Stock Price, News, Quote & History",
+              "id": "d-9f2713bc1fa1c24a",
+              "record_class": "linked page",
+              "url": "https://finance.yahoo.com/quote/ITOT"
+            },
+            {
+              "base": 90,
+              "citing": 2,
+              "headline": "Space Exploration Technologies Corp. (SPCX) Stock Price, News, Quote & History",
+              "id": "d-a849f7c03714bb51",
+              "record_class": "linked page",
+              "url": "https://finance.yahoo.com/quote/SPCX"
+            },
+            {
+              "base": 90,
+              "citing": 1,
+              "headline": "House panel hands out Cherry Cokes in honor of Buffett",
+              "id": "d-de9e8b98ef379cd5",
+              "record_class": "linked page",
+              "url": "https://thehill.com/homenews/house/6254435-house-panel-tributes-warren-buffett"
+            },
+            {
+              "base": 90,
+              "citing": 5,
+              "headline": null,
+              "id": "d-4f5f9d7c74bc539c",
+              "record_class": "primary document",
+              "url": "https://ir.spacex.com/updates/releases-details/2026/SpaceX-to-Invest-in-the-Next-Generation-of-Americans-2026-r_LYQ5cH94/default.aspx"
+            },
+            {
+              "base": 90,
+              "citing": 5,
+              "headline": null,
+              "id": "d-50353b8996b165fb",
+              "record_class": "primary document",
+              "url": "https://trumpaccounts.gov/"
+            },
+            {
+              "base": 90,
+              "citing": 4,
+              "headline": "The American Dream Starts Now",
+              "id": "d-4b98a37bdbd74f1e",
+              "record_class": "primary document",
+              "url": "http://trumpaccounts.gov/"
+            },
+            {
+              "base": 90,
+              "citing": 4,
+              "headline": null,
+              "id": "d-fe9ecba83702c5ca",
+              "record_class": "primary document",
+              "url": "https://whitehouse.gov/releases/2026/10/a-financial-stake-in-the-future-for-nearly-70-million-american-children-trump-accounts-made-it-possible"
+            },
+            {
+              "base": 90,
+              "citing": 3,
+              "headline": "Online account for individuals",
+              "id": "d-fd2b7af5a7a6c89b",
+              "record_class": "primary document",
+              "url": "https://irs.gov/payments/online-account-for-individuals"
+            },
+            {
+              "base": 90,
+              "citing": 2,
+              "headline": null,
+              "id": "d-3f2be0d181a8e6f0",
+              "record_class": "primary document",
+              "url": "https://irs.gov/pub/irs-pdf/f4547.pdf"
+            },
+            {
+              "base": 90,
+              "citing": 2,
+              "headline": null,
+              "id": "d-cf92b6ea28bed1e0",
+              "record_class": "primary document",
+              "url": "https://irs.gov/faqs/trump-accounts-frequently-asked-questions"
+            },
+            {
+              "base": 90,
+              "citing": 2,
+              "headline": null,
+              "id": "d-e88ea0f55b2c4554",
+              "record_class": "primary document",
+              "url": "https://irs.gov/trumpaccounts"
+            },
+            {
+              "base": 90,
+              "citing": 2,
+              "headline": null,
+              "id": "d-e94fd7d838a90d99",
+              "record_class": "primary document",
+              "url": "https://booker.senate.gov/news/press/booker-cruz-urge-fortune-1000-ceos-to-back-trump-accounts"
+            },
+            {
+              "base": 90,
+              "citing": 1,
+              "headline": null,
+              "id": "d-033bf44f40b3cb72",
+              "record_class": "primary document",
+              "url": "https://pubmed.ncbi.nlm.nih.gov/30893533"
+            },
+            {
+              "base": 90,
+              "citing": 1,
+              "headline": null,
+              "id": "d-08ce9a69a5c98adf",
+              "record_class": "primary document",
+              "url": "http://usaid.gov/"
+            },
+            {
+              "base": 90,
+              "citing": 1,
+              "headline": "President Trump Rings in Trump Accounts with Historic Opening Bell Ceremony from the Oval Office",
+              "id": "d-0bad20ce226781a8",
+              "record_class": "primary document",
+              "url": "https://whitehouse.gov/releases/2026/07/president-trump-rings-in-trump-accounts-with-historic-opening-bell-ceremony-from-the-oval-office"
+            },
+            {
+              "base": 90,
+              "citing": 1,
+              "headline": null,
+              "id": "d-0ebfe95c54e2c09b",
+              "record_class": "primary document",
+              "url": "https://2021-2025.state.gov/advancing-the-human-rights-of-lesbian-gay-bisexual-transgender-queer-and-intersex-persons-around-the-world"
+            },
+            {
+              "base": 90,
+              "citing": 1,
+              "headline": null,
+              "id": "d-1202a3c09e60d696",
+              "record_class": "primary document",
+              "url": "https://ssa.gov/oact/cola/sga.html"
+            },
+            {
+              "base": 90,
+              "citing": 1,
+              "headline": null,
+              "id": "d-155886e4c1472fd7",
+              "record_class": "primary document",
+              "url": "https://sec.gov/Archives/edgar/data/1318605/000110465926116700/tm267596-1_def14a.htm"
+            },
+            {
+              "base": 90,
+              "citing": 1,
+              "headline": null,
+              "id": "d-270fcd7c2c0a6c37",
+              "record_class": "primary document",
+              "url": "https://sec.gov/Archives/edgar/data/0000946581/000162828026072175/ttwo2q27earningsrelease.htm"
+            },
+            {
+              "base": 90,
+              "citing": 1,
+              "headline": null,
+              "id": "d-296097b91dfa0ecd",
+              "record_class": "primary document",
+              "url": "https://governor.hawaii.gov/newsroom/office-of-the-governor-news-release-gov-green-announces-first-in-the-nation-savings-accounts-for-foster-youth"
+            },
+            {
+              "base": 90,
+              "citing": 1,
+              "headline": null,
+              "id": "d-3cc7a7304150dbb5",
+              "record_class": "primary document",
+              "url": "https://trumpaccounts.gov/news/friends-and-family-contributions-cross-one-billion"
+            },
+            {
+              "base": 90,
+              "citing": 1,
+              "headline": null,
+              "id": "d-44aa6f4a706c26b0",
+              "record_class": "primary document",
+              "url": "https://federalregister.gov/documents/2026/08/21/2026-17123/guidance-on-eligible-investments-for-trump-accounts"
+            },
+            {
+              "base": 90,
+              "citing": 1,
+              "headline": null,
+              "id": "d-46faf06e6bbd1aeb",
+              "record_class": "primary document",
+              "url": "https://faa.gov/newsroom/nationwide-ground-stop-questions-and-answers"
+            },
+            {
+              "base": 90,
+              "citing": 1,
+              "headline": null,
+              "id": "d-4769350797ebcbc5",
+              "record_class": "primary document",
+              "url": "https://ir.tesla.com/_flysystem/s3/sec/000156459017003118/tsla-10k_20161231.html"
+            },
+            {
+              "base": 90,
+              "citing": 1,
+              "headline": null,
+              "id": "d-5504b46a5e7ab2fa",
+              "record_class": "primary document",
+              "url": "https://home.treasury.gov/news/press-releases/sb0642"
+            },
+            {
+              "base": 90,
+              "citing": 1,
+              "headline": null,
+              "id": "d-56ef2b95c0f882b8",
+              "record_class": "primary document",
+              "url": "https://whitehouse.gov/briefings-statements/2026/07/first-lady-melania-trump-facilitates-her-fifth-ukrainerussia-family-reunification"
+            },
+            {
+              "base": 90,
+              "citing": 1,
+              "headline": "About Form 4547, Trump Account Election(s)",
+              "id": "d-59226caf97ba34ba",
+              "record_class": "primary document",
+              "url": "https://irs.gov/forms-pubs/about-form-4547"
+            },
+            {
+              "base": 90,
+              "citing": 1,
+              "headline": "Instructions for Form 4547 (12/2025)",
+              "id": "d-5cf8c653cb9edd21",
+              "record_class": "primary document",
+              "url": "https://irs.gov/instructions/i4547"
+            },
+            {
+              "base": 90,
+              "citing": 1,
+              "headline": null,
+              "id": "d-5d8d007fdf629ea0",
+              "record_class": "primary document",
+              "url": "https://federalregister.gov/documents/2026/09/30/2026-20026/trump-accounts"
+            },
+            {
+              "base": 90,
+              "citing": 1,
+              "headline": null,
+              "id": "d-5e8303ce07156214",
+              "record_class": "primary document",
+              "url": "https://transportation.gov/briefing-room/icymi-trumps-transportation-secretary-sean-p-duffy-shares-update-nationwide-ground?ref=fomoera.com"
+            },
+            {
+              "base": 90,
+              "citing": 1,
+              "headline": null,
+              "id": "d-5e90294a483ac305",
+              "record_class": "primary document",
+              "url": "https://justice.gov/opa/pr/justice-department-takes-actions-strengthen-federal-death-penalty"
+            },
+            {
+              "base": 90,
+              "citing": 1,
+              "headline": null,
+              "id": "d-62942d4b7eb3245c",
+              "record_class": "primary document",
+              "url": "https://congress.gov/bill/118th-congress/senate-bill/441"
+            },
+            {
+              "base": 90,
+              "citing": 1,
+              "headline": null,
+              "id": "d-68e6ebe70d51737d",
+              "record_class": "primary document",
+              "url": "https://irs.gov/faqs/trump-accounts-frequently-asked-questions?ref=fomoera.com"
+            },
+            {
+              "base": 90,
+              "citing": 1,
+              "headline": null,
+              "id": "d-6b43ee6f6e289687",
+              "record_class": "primary document",
+              "url": "https://sec.gov/Archives/edgar/data/0001326801/000095010326011908/ownership.xml"
+            },
+            {
+              "base": 90,
+              "citing": 1,
+              "headline": null,
+              "id": "d-7097c75fca19bba7",
+              "record_class": "primary document",
+              "url": "https://sec.gov/Archives/edgar/data/0000946581/000162828026037434/ttwo-20260331.htm"
+            },
+            {
+              "base": 90,
+              "citing": 1,
+              "headline": null,
+              "id": "d-7421dcc2efc24c52",
+              "record_class": "primary document",
+              "url": "https://cdc.gov/measles/data-research"
+            },
+            {
+              "base": 90,
+              "citing": 1,
+              "headline": null,
+              "id": "d-7e7b849033b547e7",
+              "record_class": "primary document",
+              "url": "https://booker.senate.gov/news/press/booker-announces-new-bill-aimed-at-combating-wealth-inequality"
+            },
+            {
+              "base": 90,
+              "citing": 1,
+              "headline": null,
+              "id": "d-89592433cc6d34ee",
+              "record_class": "primary document",
+              "url": "https://pubmed.ncbi.nlm.nih.gov/37003433"
+            },
+            {
+              "base": 90,
+              "citing": 1,
+              "headline": null,
+              "id": "d-8daaff58bbe82573",
+              "record_class": "primary document",
+              "url": "https://acf.gov/cb/policy-guidance/faq-fostering-future-trump-accounts"
+            },
+            {
+              "base": 90,
+              "citing": 1,
+              "headline": null,
+              "id": "d-94faf1ac0e27a814",
+              "record_class": "primary document",
+              "url": "https://trumpaccounts.gov/news/trump-accounts-announces-slootman-family-donation-to-montana-children"
+            },
+            {
+              "base": 90,
+              "citing": 1,
+              "headline": null,
+              "id": "d-94fb1675747e9742",
+              "record_class": "primary document",
+              "url": "https://pubmed.ncbi.nlm.nih.gov/23045258"
+            },
+            {
+              "base": 90,
+              "citing": 1,
+              "headline": null,
+              "id": "d-9ba48155099a7613",
+              "record_class": "primary document",
+              "url": "https://foreign.senate.gov/press/dem/release/shaheen-meeksdemand-answers-on-administrations-selective-release-of-usaid-files"
+            },
+            {
+              "base": 90,
+              "citing": 1,
+              "headline": null,
+              "id": "d-9d9c874df8af9738",
+              "record_class": "primary document",
+              "url": "https://sec.gov/Archives/edgar/data/1181412/000162828026066880/spcx-20260930.htm"
+            },
+            {
+              "base": 90,
+              "citing": 1,
+              "headline": null,
+              "id": "d-b01a921ba8d9ba3d",
+              "record_class": "primary document",
+              "url": "https://sec.gov/Archives/edgar/data/0001181412/000162828026066880/spcx-20260930.htm"
+            },
+            {
+              "base": 90,
+              "citing": 1,
+              "headline": null,
+              "id": "d-b5558c839e7ffddf",
+              "record_class": "primary document",
+              "url": "https://oig.ssa.gov/news-releases/2026-08-12-audit-report-ssa-has-opportunities-to-potentially-recover-an-estimated-106-million-in-overpayments-to-deceased-beneficiaries"
+            },
+            {
+              "base": 90,
+              "citing": 1,
+              "headline": null,
+              "id": "d-b65a05748b375f19",
+              "record_class": "primary document",
+              "url": "https://sanders.senate.gov/press-releases/news-sanders-ocasio-cortez-announce-ai-data-center-moratorium-act"
+            },
+            {
+              "base": 90,
+              "citing": 1,
+              "headline": null,
+              "id": "d-bb07574c647f771b",
+              "record_class": "primary document",
+              "url": "https://sanders.senate.gov/press-releases/prepared-remarks-sanders-declares-a-national-emergency-on-ai"
+            },
+            {
+              "base": 90,
+              "citing": 1,
+              "headline": null,
+              "id": "d-c1d4f26e1e72705f",
+              "record_class": "primary document",
+              "url": "https://transportation.gov/briefing-room/icymi-us-transportation-secretary-sean-p-duffy-provides-update-restoration-airspace"
+            },
+            {
+              "base": 90,
+              "citing": 1,
+              "headline": null,
+              "id": "d-d569baa4af5bed93",
+              "record_class": "primary document",
+              "url": "https://public-inspection.federalregister.gov/2026-20026.pdf"
+            },
+            {
+              "base": 90,
+              "citing": 1,
+              "headline": "Topic no. 553, Tax on a child's investment and other unearned income (kiddie tax)",
+              "id": "d-d60d50db3ec1c999",
+              "record_class": "primary document",
+              "url": "https://irs.gov/taxtopics/tc553"
+            },
+            {
+              "base": 90,
+              "citing": 1,
+              "headline": "Retirement topics - Exceptions to tax on early distributions",
+              "id": "d-dd9eb19c2b407495",
+              "record_class": "primary document",
+              "url": "https://irs.gov/retirement-plans/plan-participant-employee/retirement-topics-exceptions-to-tax-on-early-distributions"
+            },
+            {
+              "base": 90,
+              "citing": 1,
+              "headline": null,
+              "id": "d-e544073ec7ca9de7",
+              "record_class": "primary document",
+              "url": "https://gov.ca.gov/wp-content/uploads/2026/11/2026-11-5-26-GGN-Open-Letter-FINAL.pdf"
+            },
+            {
+              "base": 90,
+              "citing": 1,
+              "headline": null,
+              "id": "d-ed1aab562ec14ab6",
+              "record_class": "primary document",
+              "url": "https://pubmed.ncbi.nlm.nih.gov/33100121"
+            },
+            {
+              "base": 90,
+              "citing": 1,
+              "headline": null,
+              "id": "d-ef38ec6bdb702b60",
+              "record_class": "primary document",
+              "url": "https://whitehouse.gov/releases/2026/12/tds-in-action-democrat-governors-block-student-scholarships-and-foster-kids-savings"
+            },
+            {
+              "base": 90,
+              "citing": 1,
+              "headline": null,
+              "id": "d-f60e0dcc80946798",
+              "record_class": "primary document",
+              "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2552506"
+            },
+            {
+              "base": 90,
+              "citing": 1,
+              "headline": null,
+              "id": "d-fc4ba388a9ffd493",
+              "record_class": "primary document",
+              "url": "https://home.treasury.gov/news/press-releases/sb0551"
+            }
+          ]
         }
       },
-      "query": "reach",
+      "query": "editorial_reach",
       "rows": [
-        {
-          "copies": 0,
-          "date": "2000-10-04",
-          "direct": 3,
-          "headline": "State Street SPDR Portfolio S&P 1500 Composite Stock Market ETF (SPTM) Stock Price, News, Quote & History",
-          "id": "d-4a23e86b0ec9fad9",
-          "others": 99,
-          "source": "finance_yahoo_com",
-          "source_name": "Yahoo Finance",
-          "total": 9
-        },
-        {
-          "copies": 0,
-          "date": "2000-11-13",
-          "direct": 3,
-          "headline": "Vanguard Morningstar Total Stock Market ETF (VTI) Stock Price, News, Quote & History",
-          "id": "d-64c8e575a883de61",
-          "others": 99,
-          "source": "finance_yahoo_com",
-          "source_name": "Yahoo Finance",
-          "total": 9
-        },
-        {
-          "copies": 0,
-          "date": "2000-05-15",
-          "direct": 3,
-          "headline": "iShares Core S&P 500 ETF (IVV) Stock Price, News, Quote & History",
-          "id": "d-65753a32a96a8ce2",
-          "others": 99,
-          "source": "finance_yahoo_com",
-          "source_name": "Yahoo Finance",
-          "total": 9
-        },
-        {
-          "copies": 0,
-          "date": "2004-01-20",
-          "direct": 2,
-          "headline": "iShares Core S&P Total U.S. Stock Market ETF (ITOT) Stock Price, News, Quote & History",
-          "id": "d-9f2713bc1fa1c24a",
-          "others": 99,
-          "source": "finance_yahoo_com",
-          "source_name": "Yahoo Finance",
-          "total": 8
-        },
         {
           "copies": 0,
           "date": "2026-12-02",
           "direct": 5,
           "headline": "Trump Accounts are here. This is how the new savings program for America's kids works.",
           "id": "d-ff3d5eb291528684",
-          "others": 99,
+          "others": 89,
           "source": "businessinsider_com",
           "source_name": "Business Insider",
           "total": 6
@@ -112584,7 +113444,7 @@
           "direct": 4,
           "headline": "What is a Trump Account? A complete guide to the new savings program for kids.",
           "id": "d-0f2729d839d0bec1",
-          "others": 99,
+          "others": 89,
           "source": "finance_yahoo_com",
           "source_name": "Yahoo Finance",
           "total": 6
@@ -112595,7 +113455,7 @@
           "direct": 3,
           "headline": "Elon Musk and SpaceX pledge a share each to every active Trump account",
           "id": "d-69dacba1dad1df8d",
-          "others": 99,
+          "others": 89,
           "source": "businessinsider_com",
           "source_name": "Business Insider",
           "total": 6
@@ -112606,7 +113466,7 @@
           "direct": 4,
           "headline": "Trump Account eligibility: Who qualifies for the $1,000 government deposit?",
           "id": "d-49c339a4571e969a",
-          "others": 99,
+          "others": 89,
           "source": "finance_yahoo_com",
           "source_name": "Yahoo Finance",
           "total": 5
@@ -112617,7 +113477,7 @@
           "direct": 3,
           "headline": "How to open a Trump Account for your child: A step-by-step guide",
           "id": "d-ec527a64c0abab16",
-          "others": 99,
+          "others": 89,
           "source": "finance_yahoo_com",
           "source_name": "Yahoo Finance",
           "total": 4
@@ -112628,7 +113488,7 @@
           "direct": 2,
           "headline": "Trump Account investment options, rules, and guidelines: What you need to know",
           "id": "d-87afe08f63f1a196",
-          "others": 99,
+          "others": 89,
           "source": "finance_yahoo_com",
           "source_name": "Yahoo Finance",
           "total": 4
@@ -112639,7 +113499,7 @@
           "direct": 2,
           "headline": "Trump Accounts are launching. Here's how the money will be invested.",
           "id": "d-caf61cd8bc740ed2",
-          "others": 99,
+          "others": 89,
           "source": "finance_yahoo_com",
           "source_name": "Yahoo Finance",
           "total": 4
@@ -112650,7 +113510,7 @@
           "direct": 2,
           "headline": "Treasury says over 60 million children have been auto-enrolled in Trump Accounts",
           "id": "d-0f9c4ac1f3b5abf9",
-          "others": 99,
+          "others": 89,
           "source": "finance_yahoo_com",
           "source_name": "Yahoo Finance",
           "total": 3
@@ -112661,64 +113521,9 @@
           "direct": 2,
           "headline": "Trump Accounts hit major milestone as family contributions surpass $1 billion",
           "id": "d-479b473b222824fb",
-          "others": 99,
+          "others": 89,
           "source": "foxbusiness_com",
           "source_name": "Fox Business",
-          "total": 3
-        },
-        {
-          "copies": 0,
-          "date": "2026-12-01",
-          "direct": 1,
-          "headline": "Space Exploration Technologies Corp. (SPCX) Valuation Measures & Financial Statistics",
-          "id": "d-47ed91b6f7b61a00",
-          "others": 99,
-          "source": "finance_yahoo_com",
-          "source_name": "Yahoo Finance",
-          "total": 3
-        },
-        {
-          "copies": 0,
-          "date": "2026-10-21",
-          "direct": 1,
-          "headline": "Space Exploration Technologies Corp. (SPCX) Analyst Insights, Price Targets & Recommendations",
-          "id": "d-559001e53b8d92f7",
-          "others": 99,
-          "source": "finance_yahoo_com",
-          "source_name": "Yahoo Finance",
-          "total": 3
-        },
-        {
-          "copies": 0,
-          "date": "2026-12-01",
-          "direct": 1,
-          "headline": "S&P 500 (^GSPC) Charts, Data & News",
-          "id": "d-673cd9a2d9c277e1",
-          "others": 99,
-          "source": "finance_yahoo_com",
-          "source_name": "Yahoo Finance",
-          "total": 3
-        },
-        {
-          "copies": 0,
-          "date": "2026-12-01",
-          "direct": 1,
-          "headline": "Space Exploration Technologies Corp. (SPCX) Analyst Ratings, Estimates & Forecasts",
-          "id": "d-6cd00700f73eccfc",
-          "others": 99,
-          "source": "finance_yahoo_com",
-          "source_name": "Yahoo Finance",
-          "total": 3
-        },
-        {
-          "copies": 0,
-          "date": "2026-12-01",
-          "direct": 1,
-          "headline": "Space Exploration Technologies Corp. (SPCX) Latest Stock News & Headlines",
-          "id": "d-8658a91bc7fae773",
-          "others": 99,
-          "source": "finance_yahoo_com",
-          "source_name": "Yahoo Finance",
           "total": 3
         },
         {
@@ -112727,7 +113532,7 @@
           "direct": 2,
           "headline": "Elon Musk, SpaceX pledge major stock donations to active Trump Accounts",
           "id": "d-0a226f7bc8a8fc86",
-          "others": 99,
+          "others": 89,
           "source": "foxbusiness_com",
           "source_name": "Fox Business",
           "total": 2
@@ -112738,7 +113543,7 @@
           "direct": 2,
           "headline": "Elon Musk says SpaceX could be worth $128 quintillion if it does 2 things",
           "id": "d-2277a17f959b5006",
-          "others": 99,
+          "others": 89,
           "source": "businessinsider_com",
           "source_name": "Business Insider",
           "total": 2
@@ -112749,20 +113554,9 @@
           "direct": 2,
           "headline": "Michael Dell says over 90% of the Trump Accounts he funded are still unclaimed",
           "id": "d-3e404080bf680d3c",
-          "others": 99,
+          "others": 89,
           "source": "businessinsider_com",
           "source_name": "Business Insider",
-          "total": 2
-        },
-        {
-          "copies": 0,
-          "date": "2026-02-12",
-          "direct": 2,
-          "headline": "Space Exploration Technologies Corp. (SPCX) Stock Price, News, Quote & History",
-          "id": "d-a849f7c03714bb51",
-          "others": 99,
-          "source": "finance_yahoo_com",
-          "source_name": "Yahoo Finance",
           "total": 2
         },
         {
@@ -112771,7 +113565,7 @@
           "direct": 1,
           "headline": "Michael Dell wants parents to claim their children's Trump account money — 90% haven't",
           "id": "d-606965e5f1fbbd3b",
-          "others": 99,
+          "others": 89,
           "source": "finance_yahoo_com",
           "source_name": "Yahoo Finance",
           "total": 2
@@ -112782,7 +113576,7 @@
           "direct": 1,
           "headline": "Two states sue SpaceX over sexually explicit Grok deepfakes",
           "id": "d-3dbb47e3dd353624",
-          "others": 99,
+          "others": 89,
           "source": "engadget_com",
           "source_name": "Engadget",
           "total": 1
@@ -112793,7 +113587,7 @@
           "direct": 1,
           "headline": "Millions of parents haven't claimed Trump Accounts for their kids. Tax and policy pros explain why.",
           "id": "d-55716633b05ede32",
-          "others": 99,
+          "others": 89,
           "source": "businessinsider_com",
           "source_name": "Business Insider",
           "total": 1
@@ -112804,7 +113598,7 @@
           "direct": 1,
           "headline": "Oregon and Virginia sue SpaceX over Grok’s porn deepfakes",
           "id": "d-5908444634460dcc",
-          "others": 99,
+          "others": 89,
           "source": "theverge_com",
           "source_name": "The Verge",
           "total": 1
@@ -112815,7 +113609,7 @@
           "direct": 1,
           "headline": "Trump Accounts funded by Michael Dell are going unclaimed: How to check eligibility and claim one",
           "id": "d-7bdc547b3cdcff71",
-          "others": 99,
+          "others": 89,
           "source": "finance_yahoo_com",
           "source_name": "Yahoo Finance",
           "total": 1
@@ -112826,7 +113620,7 @@
           "direct": 1,
           "headline": "Trump Accounts expand to stock donations. What are the benefits and risks?",
           "id": "d-c0cf4da37869c393",
-          "others": 99,
+          "others": 89,
           "source": "finance_yahoo_com",
           "source_name": "Yahoo Finance",
           "total": 1
@@ -112837,7 +113631,7 @@
           "direct": 1,
           "headline": "Trump Accounts update: billionaire gives $100 to 60,000 children",
           "id": "d-c76bf70c09f7a06c",
-          "others": 99,
+          "others": 89,
           "source": "newsweek_com",
           "source_name": "Newsweek",
           "total": 1
@@ -112848,7 +113642,7 @@
           "direct": 1,
           "headline": "Michael Dell urges parents to act as 90% of 25M Trump Accounts sit unclaimed: 'We can do better'",
           "id": "d-cb39eb929c1026bf",
-          "others": 99,
+          "others": 89,
           "source": "foxbusiness_com",
           "source_name": "Fox Business",
           "total": 1
@@ -112859,7 +113653,7 @@
           "direct": 1,
           "headline": "Elon Musk and SpaceX pledge 2 shares per U.S. child in Trump Accounts, doubling his commitment",
           "id": "d-f54e3ddf90e71110",
-          "others": 99,
+          "others": 89,
           "source": "cbsnews_com",
           "source_name": "CBS News",
           "total": 1
@@ -112870,7 +113664,7 @@
           "direct": 0,
           "headline": "Potential 2028 Democratic presidential candidates embrace ‘Trump Accounts’",
           "id": "d-0087c0e39a6e2cb1",
-          "others": 99,
+          "others": 89,
           "source": "cnn_com",
           "source_name": "CNN",
           "total": 0
@@ -112881,7 +113675,7 @@
           "direct": 0,
           "headline": "Elon Musk",
           "id": "d-01b84649c614f27b",
-          "others": 99,
+          "others": 89,
           "source": "theverge_com",
           "source_name": "The Verge",
           "total": 0
@@ -112892,7 +113686,7 @@
           "direct": 0,
           "headline": "Michael Dell says over 90% of Trump Accounts he helped fund are unclaimed. Here's how to claim one.",
           "id": "d-01d7a5396a7be750",
-          "others": 99,
+          "others": 89,
           "source": "cbsnews_com",
           "source_name": "CBS News",
           "total": 0
@@ -112903,7 +113697,7 @@
           "direct": 0,
           "headline": "List of Democratic states opting out of Trump scholarships",
           "id": "d-0429bd30607b5c84",
-          "others": 99,
+          "others": 89,
           "source": "newsweek_com",
           "source_name": "Newsweek",
           "total": 0
@@ -112914,7 +113708,7 @@
           "direct": 0,
           "headline": "Could Buying SpaceX Stock for Your Kids Today Set Them Up for Life?",
           "id": "d-04fb67c47af21052",
-          "others": 99,
+          "others": 89,
           "source": "finance_yahoo_com",
           "source_name": "Yahoo Finance",
           "total": 0
@@ -112925,7 +113719,7 @@
           "direct": 0,
           "headline": "Elon Musk pledges SpaceX shares to every child in America",
           "id": "d-076d30c46b2cceee",
-          "others": 99,
+          "others": 89,
           "source": "foxnews_com",
           "source_name": "Fox News",
           "total": 0
@@ -112936,7 +113730,7 @@
           "direct": 0,
           "headline": "Elon Musk upped the ante on his SpaceX share Trump Account giveaway",
           "id": "d-088977a05a8d1451",
-          "others": 99,
+          "others": 89,
           "source": "businessinsider_com",
           "source_name": "Business Insider",
           "total": 0
@@ -112947,7 +113741,7 @@
           "direct": 0,
           "headline": "JD Vance challenges GOP on healthcare as Abdul El-Sayed teases 'TrumpCare'",
           "id": "d-0bf4cd8fb7ffc4e9",
-          "others": 99,
+          "others": 89,
           "source": "newsweek_com",
           "source_name": "Newsweek",
           "total": 0
@@ -112958,7 +113752,7 @@
           "direct": 0,
           "headline": "We Ask the Inventor of Trump Accounts: Why Aren't People Claiming Free Cash?",
           "id": "d-0e18d74ed4186255",
-          "others": 99,
+          "others": 89,
           "source": "cbsnews_com",
           "source_name": "CBS News",
           "total": 0
@@ -112969,7 +113763,7 @@
           "direct": 0,
           "headline": "Bernie Sanders declared AI a national emergency, a power only the president has. It’s a preview of what Democrats plan for 2027",
           "id": "d-12f01ff8350b8d7f",
-          "others": 99,
+          "others": 89,
           "source": "fortune_com",
           "source_name": "Fortune",
           "total": 0
@@ -112980,7 +113774,7 @@
           "direct": 0,
           "headline": "Trump admin slams Democratic governors over Trump Accounts for foster kids",
           "id": "d-165102dbc2b079cc",
-          "others": 99,
+          "others": 89,
           "source": "newsweek_com",
           "source_name": "Newsweek",
           "total": 0
@@ -112991,7 +113785,7 @@
           "direct": 0,
           "headline": "Commentary: Who’s to blame for tech outages? Clue: It's not AI or hackers",
           "id": "d-16d60f7881b46e22",
-          "others": 99,
+          "others": 89,
           "source": "latimes_com",
           "source_name": "Los Angeles Times",
           "total": 0
@@ -113002,7 +113796,7 @@
           "direct": 0,
           "headline": "Tech leaders are celebrating Jensen Huang’s return",
           "id": "d-18ef2236ed1fb5a3",
-          "others": 99,
+          "others": 89,
           "source": "theverge_com",
           "source_name": "The Verge",
           "total": 0
@@ -113013,7 +113807,7 @@
           "direct": 0,
           "headline": "Making MrBeast: How Jimmy Donaldson went from shy kid to YouTube's top creator and built a business worth billions",
           "id": "d-19ff16109ac5a6c4",
-          "others": 99,
+          "others": 89,
           "source": "businessinsider_com",
           "source_name": "Business Insider",
           "total": 0
@@ -113024,7 +113818,7 @@
           "direct": 0,
           "headline": "How much could kids’ Trump Accounts grow over time?",
           "id": "d-1e755a65021905df",
-          "others": 99,
+          "others": 89,
           "source": "foxnews_com",
           "source_name": "Fox News",
           "total": 0
@@ -113035,7 +113829,7 @@
           "direct": 0,
           "headline": "Invest America founder urges families to keep Trump Accounts 'momentum' going",
           "id": "d-21007ed637e1fb6e",
-          "others": 99,
+          "others": 89,
           "source": "foxnews_com",
           "source_name": "Fox News",
           "total": 0
@@ -113046,7 +113840,7 @@
           "direct": 0,
           "headline": "‘We may never find out where it goes’: How billionaires Bezos, Musk, and Zuckerberg keep a grip on the stock they give away",
           "id": "d-218bff7f3cde8ae3",
-          "others": 99,
+          "others": 89,
           "source": "fortune_com",
           "source_name": "Fortune",
           "total": 0
@@ -113057,7 +113851,7 @@
           "direct": 0,
           "headline": "Billionaire Frank Slootman gives 22,081 Montana kids $1,000 each for their Trump Accounts",
           "id": "d-24ef68cce5d4da85",
-          "others": 99,
+          "others": 89,
           "source": "fortune_com",
           "source_name": "Fortune",
           "total": 0
@@ -113068,7 +113862,7 @@
           "direct": 0,
           "headline": "Commentary: JD Vance's memoir on becoming Catholic confirms why he can never be president",
           "id": "d-26403c8f2f744741",
-          "others": 99,
+          "others": 89,
           "source": "latimes_com",
           "source_name": "Los Angeles Times",
           "total": 0
@@ -113079,7 +113873,7 @@
           "direct": 0,
           "headline": "Trump vows to seek death penalty for child killers, rips Newsom’s plan to spare 548 death row inmates",
           "id": "d-26729c29e760d8fc",
-          "others": 99,
+          "others": 89,
           "source": "foxnews_com",
           "source_name": "Fox News",
           "total": 0
@@ -113090,7 +113884,7 @@
           "direct": 0,
           "headline": "Elon Musk pledges personal SpaceX shares to Trump Accounts",
           "id": "d-28825dd21e39caa3",
-          "others": 99,
+          "others": 89,
           "source": "foxnews_com",
           "source_name": "Fox News",
           "total": 0
@@ -113101,7 +113895,7 @@
           "direct": 0,
           "headline": "'A golden age for builders': Here's what business leaders are thankful for this year",
           "id": "d-2e10d86de1846941",
-          "others": 99,
+          "others": 89,
           "source": "businessinsider_com",
           "source_name": "Business Insider",
           "total": 0
@@ -113112,7 +113906,7 @@
           "direct": 0,
           "headline": "Meet the Press – November 22, 2026",
           "id": "d-3a49773e53c01fa1",
-          "others": 99,
+          "others": 89,
           "source": "nbcnews_com",
           "source_name": "NBC News",
           "total": 0
@@ -113123,7 +113917,7 @@
           "direct": 0,
           "headline": "Trump Accounts gain 1 million sign ups after Elon Musk, SpaceX pledge",
           "id": "d-3b08c43c05b0f299",
-          "others": 99,
+          "others": 89,
           "source": "foxnews_com",
           "source_name": "Fox News",
           "total": 0
@@ -113134,7 +113928,7 @@
           "direct": 0,
           "headline": "Goldman Sachs says resumes are less predictive of success as AI reshapes how it evaluates talent",
           "id": "d-3febf35d5ecec613",
-          "others": 99,
+          "others": 89,
           "source": "foxbusiness_com",
           "source_name": "Fox Business",
           "total": 0
@@ -113145,7 +113939,7 @@
           "direct": 0,
           "headline": "Tesla leaves shareholders in the dark on potential SpaceX merger",
           "id": "d-5455b544a37ad0e8",
-          "others": 99,
+          "others": 89,
           "source": "finance_yahoo_com",
           "source_name": "Yahoo Finance",
           "total": 0
@@ -113156,7 +113950,7 @@
           "direct": 0,
           "headline": "Dem gov urges families to open Trump accounts: 'A very good idea'",
           "id": "d-570f2c157d9e6f71",
-          "others": 99,
+          "others": 89,
           "source": "foxnews_com",
           "source_name": "Fox News",
           "total": 0
@@ -113167,7 +113961,7 @@
           "direct": 0,
           "headline": "Trump Accounts will ‘raise a generation of owners’ — if American parents sign on",
           "id": "d-5a491e6761750db9",
-          "others": 99,
+          "others": 89,
           "source": "nypost_com",
           "source_name": "New York Post",
           "total": 0
@@ -113178,7 +113972,7 @@
           "direct": 0,
           "headline": "Elon Musk vows a SpaceX share for 'all kids in America every year'—and shareholders help foot the bill",
           "id": "d-60417b24d169d815",
-          "others": 99,
+          "others": 89,
           "source": "fortune_com",
           "source_name": "Fortune",
           "total": 0
@@ -113189,7 +113983,7 @@
           "direct": 0,
           "headline": "Bernie Sanders declares national emergency over AI, demands ban",
           "id": "d-63fb185cd9292099",
-          "others": 99,
+          "others": 89,
           "source": "newsweek_com",
           "source_name": "Newsweek",
           "total": 0
@@ -113200,7 +113994,7 @@
           "direct": 0,
           "headline": "GTA VI’s $3.79 billion debut has Zuckerberg joking and Musk laughing, but Take-Two investors still want more",
           "id": "d-734dd280856e956a",
-          "others": 99,
+          "others": 89,
           "source": "fortune_com",
           "source_name": "Fortune",
           "total": 0
@@ -113211,7 +114005,7 @@
           "direct": 0,
           "headline": "Musk",
           "id": "d-77721d64af95ac7f",
-          "others": 99,
+          "others": 89,
           "source": "businessinsider_com",
           "source_name": "Business Insider",
           "total": 0
@@ -113222,7 +114016,7 @@
           "direct": 0,
           "headline": "CNBC Exclusive: Transcript: U.S. Treasury Secretary Scott Bessent Speaks with CNBC’s Sara Eisen on “Squawk on the Street” Today",
           "id": "d-7ba6205c0d60affd",
-          "others": 99,
+          "others": 89,
           "source": "cnbc_com",
           "source_name": "CNBC",
           "total": 0
@@ -113233,7 +114027,7 @@
           "direct": 0,
           "headline": "Democratic governor on why he signed his children up for Trump Accounts",
           "id": "d-82b8326a59a40e70",
-          "others": 99,
+          "others": 89,
           "source": "cbsnews_com",
           "source_name": "CBS News",
           "total": 0
@@ -113244,7 +114038,7 @@
           "direct": 0,
           "headline": "Yahoo Finance guidelines for personal finance content",
           "id": "d-8d907a39d5c966b1",
-          "others": 99,
+          "others": 89,
           "source": "finance_yahoo_com",
           "source_name": "Yahoo Finance",
           "total": 0
@@ -113255,7 +114049,7 @@
           "direct": 0,
           "headline": "Personal Finance: Banking, Credit Cards, Mortgages & More",
           "id": "d-91f02cea4e2b06c0",
-          "others": 99,
+          "others": 89,
           "source": "finance_yahoo_com",
           "source_name": "Yahoo Finance",
           "total": 0
@@ -113266,7 +114060,7 @@
           "direct": 0,
           "headline": "'IT MAKES SENSE': Democrat governor explains why he's backing Trump accounts",
           "id": "d-9204875ae5444833",
-          "others": 99,
+          "others": 89,
           "source": "foxnews_com",
           "source_name": "Fox News",
           "total": 0
@@ -113277,7 +114071,7 @@
           "direct": 0,
           "headline": "Colorado Democratic Gov Jared Polis backs Trump Accounts for kids",
           "id": "d-928a75e78f407731",
-          "others": 99,
+          "others": 89,
           "source": "foxnews_com",
           "source_name": "Fox News",
           "total": 0
@@ -113288,7 +114082,7 @@
           "direct": 0,
           "headline": "Former USAID insider flips script on Dem backlash over newly released files, citing Biden’s own directive",
           "id": "d-986d8316840bf617",
-          "others": 99,
+          "others": 89,
           "source": "foxnews_com",
           "source_name": "Fox News",
           "total": 0
@@ -113299,7 +114093,7 @@
           "direct": 0,
           "headline": "Michael Dell put $250 in 25 million kids' Trump accounts. More than 90% of parents haven't claimed it",
           "id": "d-a094abaa7037c0b6",
-          "others": 99,
+          "others": 89,
           "source": "fortune_com",
           "source_name": "Fortune",
           "total": 0
@@ -113310,7 +114104,7 @@
           "direct": 0,
           "headline": "Elon Musk Promised SpaceX Stock to Every Kid in America. Who Qualifies?",
           "id": "d-a1319d4be54fa024",
-          "others": 99,
+          "others": 89,
           "source": "time_com",
           "source_name": "TIME",
           "total": 0
@@ -113321,7 +114115,7 @@
           "direct": 0,
           "headline": "X is finally getting its first parental controls",
           "id": "d-a3f1d833d9f680fb",
-          "others": 99,
+          "others": 89,
           "source": "theverge_com",
           "source_name": "The Verge",
           "total": 0
@@ -113332,7 +114126,7 @@
           "direct": 0,
           "headline": "Elon Musk",
           "id": "d-a53a41cf7484c7e7",
-          "others": 99,
+          "others": 89,
           "source": "businessinsider_com",
           "source_name": "Business Insider",
           "total": 0
@@ -113343,7 +114137,7 @@
           "direct": 0,
           "headline": "Silicon Valley Has a Drug Problem. And It’s Not the One You Think.",
           "id": "d-a584fac581486017",
-          "others": 99,
+          "others": 89,
           "source": "latimes_com",
           "source_name": "Los Angeles Times",
           "total": 0
@@ -113354,7 +114148,7 @@
           "direct": 0,
           "headline": "'We're already in World War Three': The tech billionaires building apocalypse refuges in Argentina",
           "id": "d-ac07e8924faaff50",
-          "others": 99,
+          "others": 89,
           "source": "fortune_com",
           "source_name": "Fortune",
           "total": 0
@@ -113365,7 +114159,7 @@
           "direct": 0,
           "headline": "The Jensurrection shatters the social contract of work",
           "id": "d-ac1f1b3f34abe6c1",
-          "others": 99,
+          "others": 89,
           "source": "businessinsider_com",
           "source_name": "Business Insider",
           "total": 0
@@ -113376,7 +114170,7 @@
           "direct": 0,
           "headline": "Trump Accounts explained: How government, billionaires and SpaceX are shaping the savings program",
           "id": "d-b38c26fe928a36a9",
-          "others": 99,
+          "others": 89,
           "source": "foxbusiness_com",
           "source_name": "Fox Business",
           "total": 0
@@ -113387,7 +114181,7 @@
           "direct": 0,
           "headline": "‘You Can See Everything’ makes $100 million worldwide, a rarity for documentaries",
           "id": "d-c7074b9da4256414",
-          "others": 99,
+          "others": 89,
           "source": "latimes_com",
           "source_name": "Los Angeles Times",
           "total": 0
@@ -113398,7 +114192,7 @@
           "direct": 0,
           "headline": "Elon Musk is giving kids SpaceX shares. Here's how to get them.",
           "id": "d-cfc173c394af929f",
-          "others": 99,
+          "others": 89,
           "source": "finance_yahoo_com",
           "source_name": "Yahoo Finance",
           "total": 0
@@ -113409,7 +114203,7 @@
           "direct": 0,
           "headline": "Anthropic falls nearly 9% in first full day of trading as tech stocks get shellacked",
           "id": "d-d152d8940e612c7f",
-          "others": 99,
+          "others": 89,
           "source": "cnbc_com",
           "source_name": "CNBC",
           "total": 0
@@ -113420,7 +114214,7 @@
           "direct": 0,
           "headline": "Jensen Huang said he told his wife 'everything' about his affair. Here's a timeline of their 41-year marriage.",
           "id": "d-d1e8d93101a068d5",
-          "others": 99,
+          "others": 89,
           "source": "businessinsider_com",
           "source_name": "Business Insider",
           "total": 0
@@ -113431,7 +114225,7 @@
           "direct": 0,
           "headline": "Warren Buffett made getting rich look easy. It wasn't | Opinion",
           "id": "d-d27ca23cfec04e3e",
-          "others": 99,
+          "others": 89,
           "source": "finance_yahoo_com",
           "source_name": "Yahoo Finance",
           "total": 0
@@ -113442,7 +114236,7 @@
           "direct": 0,
           "headline": "Elon Musk’s SpaceX Sued Over Allegations Grok Made Child Sex Abuse Images",
           "id": "d-d30dc7f1909d5f50",
-          "others": 99,
+          "others": 89,
           "source": "newsweek_com",
           "source_name": "Newsweek",
           "total": 0
@@ -113453,7 +114247,7 @@
           "direct": 0,
           "headline": "Michael Dell praises Italy for launching its own version of Trump Accounts — and asks the world to follow",
           "id": "d-d77b3d87e86df42c",
-          "others": 99,
+          "others": 89,
           "source": "businessinsider_com",
           "source_name": "Business Insider",
           "total": 0
@@ -113464,7 +114258,7 @@
           "direct": 0,
           "headline": "Social Security billed her $11,681 for overpayments made when she was 13. A new bill would end that",
           "id": "d-da0bef240da0ab96",
-          "others": 99,
+          "others": 89,
           "source": "fortune_com",
           "source_name": "Fortune",
           "total": 0
@@ -113475,7 +114269,7 @@
           "direct": 0,
           "headline": "X is adding its first-ever parental controls",
           "id": "d-de3f6f3f223df848",
-          "others": 99,
+          "others": 89,
           "source": "engadget_com",
           "source_name": "Engadget",
           "total": 0
@@ -113486,7 +114280,7 @@
           "direct": 0,
           "headline": "Apple pulls Chinese-developed AI chatbot from App Store over reports of sexual messages to kids",
           "id": "d-eb05db3bed7f59c6",
-          "others": 99,
+          "others": 89,
           "source": "foxbusiness_com",
           "source_name": "Fox Business",
           "total": 0
@@ -113497,7 +114291,7 @@
           "direct": 0,
           "headline": "Bitcoin wallets dormant for nearly 20 years are suddenly active as encryption threats shake markets",
           "id": "d-ec0492654142d180",
-          "others": 99,
+          "others": 89,
           "source": "businessinsider_com",
           "source_name": "Business Insider",
           "total": 0
@@ -113508,7 +114302,7 @@
           "direct": 0,
           "headline": "Every public appearance Melania Trump has made during Donald Trump's second term — and what she wore",
           "id": "d-efbd5fe814e5927b",
-          "others": 99,
+          "others": 89,
           "source": "businessinsider_com",
           "source_name": "Business Insider",
           "total": 0
@@ -113519,7 +114313,7 @@
           "direct": 0,
           "headline": "Michael Dell Says Over 90% of 25M Trump Accounts He Funded Are Unclaimed",
           "id": "d-f1615fbb7805e0ca",
-          "others": 99,
+          "others": 89,
           "source": "newsweek_com",
           "source_name": "Newsweek",
           "total": 0
@@ -113530,7 +114324,7 @@
           "direct": 0,
           "headline": "Musk refused to see the results of his feeding USAID to “the wood chipper.”",
           "id": "d-f3cfd2f8691ac89a",
-          "others": 99,
+          "others": 89,
           "source": "theverge_com",
           "source_name": "The Verge",
           "total": 0
@@ -113541,7 +114335,7 @@
           "direct": 0,
           "headline": "The game of the year is finally here",
           "id": "d-f62a14c10f4f043a",
-          "others": 99,
+          "others": 89,
           "source": "theverge_com",
           "source_name": "The Verge",
           "total": 0
@@ -113552,7 +114346,7 @@
           "direct": 0,
           "headline": "How to check if your child is eligible for a Trump account",
           "id": "d-f71a878e6271379e",
-          "others": 99,
+          "others": 89,
           "source": "cbsnews_com",
           "source_name": "CBS News",
           "total": 0
@@ -113563,7 +114357,7 @@
           "direct": 0,
           "headline": "SpaceX and Elon Musk say they will donate shares to Trump Accounts.",
           "id": "d-f93dfa3caeb70da1",
-          "others": 99,
+          "others": 89,
           "source": "theverge_com",
           "source_name": "The Verge",
           "total": 0
@@ -113574,7 +114368,7 @@
           "direct": 0,
           "headline": "Elon Musk pledges $18 billion in SpaceX stock through Trump accounts",
           "id": "d-fb5987b4ddf82bd1",
-          "others": 99,
+          "others": 89,
           "source": "foxnews_com",
           "source_name": "Fox News",
           "total": 0
@@ -113585,7 +114379,7 @@
           "direct": 0,
           "headline": "Parents reportedly not claiming Trump Accounts",
           "id": "d-fc19494bc8885031",
-          "others": 99,
+          "others": 89,
           "source": "foxnews_com",
           "source_name": "Fox News",
           "total": 0
@@ -113596,7 +114390,7 @@
           "direct": 0,
           "headline": "Children",
           "id": "d-fd8f0eaddcd7bf7f",
-          "others": 99,
+          "others": 89,
           "source": "businessinsider_com",
           "source_name": "Business Insider",
           "total": 0
@@ -113607,7 +114401,7 @@
           "direct": 0,
           "headline": "A look at Warren Buffett's life as an investor and philanthropist, by the numbers",
           "id": "d-fd96764769af79ae",
-          "others": 99,
+          "others": 89,
           "source": "abcnews_go_com",
           "source_name": "ABC News",
           "total": 0
@@ -113618,7 +114412,7 @@
           "direct": 0,
           "headline": "90% of Trump accounts unclaimed, Dell Technologies CEO says",
           "id": "d-fe45bab99497f579",
-          "others": 99,
+          "others": 89,
           "source": "foxnews_com",
           "source_name": "Fox News",
           "total": 0

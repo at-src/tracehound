@@ -295,6 +295,11 @@
       } else {
         li.appendChild(itemButton(panelId, { type: "source", id: other }, nm(other), (SRC[other] ? SRC[other].kind.replace("_", " ") : "") + " · " + kindLabel(e.k, e.r) + why));
       }
+      if (ST[e.f] && ST[e.f].document_id) {
+        var target = ST[e.t] ? ST[e.t].document_id : e.t;
+        var href = "evidence.html?id=" + encodeURIComponent(ST[e.f].document_id) + "&to=" + encodeURIComponent(target);
+        li.appendChild(el("a", { href: href }, "Why this connection?"));
+      }
       if (e.cx) li.appendChild(el("p", { class: "muted small" }, cut(e.cx, 300)));
       ul.appendChild(li);
     });

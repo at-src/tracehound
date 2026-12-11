@@ -267,7 +267,9 @@ class OpenAlexClient:
         url = f"{self.base}{path}?{urllib.parse.urlencode(dict(params), safe=':|,')}"
         if self.limits.max_per_run is not None and self.requests >= self.limits.max_per_run:
             raise Budget("budget")
-        result = self.fetcher.fetch(url, kind="api", host_interval=self.interval)
+        key = os.environ.get("OPENALEX_API_KEY") if self.base == "https://api.openalex.org" else None
+        result = self.fetcher.fetch(url, kind="api", host_interval=self.interval,
+                                    authorization=f"Bearer {key}" if key else None)
         self.requests += 1
         if result.outcome == "budget" or result.status == 429:
             raise Budget("budget")

@@ -540,6 +540,8 @@ def init_config_data(args: argparse.Namespace, run: str) -> tuple[dict[str, Any]
         seeds = data.get("seeds", {})
         existing = seeds.get("urls", []) if isinstance(seeds, dict) else []
         _set(data, "seeds", "urls", [*(existing if isinstance(existing, list) else []), *args.seed])
+    if getattr(args, "record_seed", None):
+        _set(data, "adapter", "seeds", [args.record_seed])
     if args.link_list is not None:
         _set(data, "link_list", "path", str((Path.cwd() / args.link_list).resolve()))
     if args.archive_fallback:

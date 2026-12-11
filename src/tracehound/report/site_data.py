@@ -104,7 +104,7 @@ def site_payload(report: Mapping[str, Any], graph: Mapping[str, Any]) -> dict[st
         p = docs[d]
         carried = carries.get(d, [])
         tone = p.get("tone")
-        story = {"id": sid[d], "d": p.get("date"), "o": publisher.get(d), "h": p.get("headline") or "",
+        story = {"id": sid[d], "document_id": d, "d": p.get("date"), "o": publisher.get(d), "h": p.get("headline") or "",
                  "u": p.get("url"), "s": int(tone) if isinstance(tone, (int, float)) else None,
                  "c": sorted({cidx[k] for k, _ in carried if k in cidx}),
                  "p": sorted({cidx[k] for k, idx in carried if k in cidx and 0 in idx}),
@@ -314,11 +314,6 @@ def site_payload(report: Mapping[str, Any], graph: Mapping[str, Any]) -> dict[st
     window = run.get("window") or {}
     first_day, last_day = _day(window.get("start")), _day(window.get("end"))
     days = []
-    if first_day and last_day:
-        day = first_day
-        while day <= last_day:
-            days.append(day.isoformat())
-            day += datetime.timedelta(days=1)
     dated = sorted(str(d.get("date")) for d in docs.values() if d.get("date"))
     # The run's window sets the unit, so a few old documents (cited pages, archive dates) do not turn a
     # two-week story into year columns; runs without a window fall back to the span of their dates.
@@ -326,12 +321,12 @@ def site_payload(report: Mapping[str, Any], graph: Mapping[str, Any]) -> dict[st
         yearly = (last_day - first_day).days > 366
     else:
         yearly = bool(dated) and (_day(dated[-1]) - _day(dated[0])).days > 366
-    if yearly:
+    if yearly and dated:
         # Runs that span more than a year are counted by year: one bucket per year, dated 1 January.
         days = [f"{y:04d}-01-01" for y in range(int(dated[0][:4]), int(dated[-1][:4]) + 1)]
-    elif dated:
-        first_day, last_day = max(first_day or _day(dated[0]), _day(dated[0])), min(last_day or _day(dated[-1]), _day(dated[-1]))
-        days = []
+    elif not yearly and (dated or (first_day and last_day)):
+        if dated:
+            first_day, last_day = max(first_day or _day(dated[0]), _day(dated[0])), min(last_day or _day(dated[-1]), _day(dated[-1]))
         day = first_day
         while day <= last_day and len(days) < 400:
             days.append(day.isoformat())
@@ -413,7 +408,7 @@ def site_payload(report: Mapping[str, Any], graph: Mapping[str, Any]) -> dict[st
         p = docs[d]
         tone = p.get("tone")
         scores = p.get("tone_scores") or []
-        stories_list.append({"id": sid[d], "date": p.get("date"), "outlet": (sources.get(publisher.get(d)) or {}).get("name"),
+        stories_list.append({"id": sid[d], "document_id": d, "date": p.get("date"), "outlet": (sources.get(publisher.get(d)) or {}).get("name"),
                              "slug": publisher.get(d), "region": group((sources.get(publisher.get(d)) or {}).get("region")),
                              "headline": p.get("headline"), "dek": p.get("summary"), "url": p.get("url"),
                              "type": p.get("type"), "topics": [cidx_key for cidx_key, _ in carries.get(d, [])][:3],

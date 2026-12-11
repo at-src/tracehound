@@ -48,9 +48,11 @@ WORKS = {1: work(1, 2017, [2, 3], "Attention layers replace recurrence. Transfor
 class FakeOpenAlex:
     def __init__(self) -> None:
         self.urls: list[str] = []
+        self.headers: list[dict] = []
 
     def get(self, url, *, headers, max_bytes, max_redirects, timeout):  # noqa: ANN001, ANN201, ARG002
         self.urls.append(url)
+        self.headers.append(dict(headers))
         parts = urllib.parse.urlsplit(url)
         query = dict(urllib.parse.parse_qsl(parts.query))
         if parts.path == "/robots.txt":
@@ -75,6 +77,22 @@ def test_rebuild_abstract_places_words_by_position():
     """Requirement 34.6: the abstract comes back from the inverted index in position order."""
     assert rebuild_abstract({"b": [1, 3], "a": [0], "c": [2]}) == "a b c b"
     assert rebuild_abstract(None) == ""
+
+
+def test_one_paper_link_collects_and_reports(tmp_path, monkeypatch, capsys):
+    fake = FakeOpenAlex()
+    monkeypatch.setattr(fetch, "UrllibTransport", lambda: fake)
+    monkeypatch.setattr(fetch.SystemClock, "sleep", lambda self, s: None)
+    monkeypatch.setenv("OPENALEX_API_KEY", "fixture-access-key")
+    code = main(["trace", "https://openalex.org/W1", "--name", "one-paper", "--runs-dir", str(tmp_path),
+                 "--sources-dir", str(PROFILE.parent), "--json"])
+    result = json.loads(capsys.readouterr().out)
+    assert code == ExitCode.OK, result["errors"]
+    assert (tmp_path / "one-paper/report/index.html").is_file()
+    with open_store(graph_path(tmp_path / "one-paper"), read_only=True) as store:
+        assert store.read("run_summary")[0]["documents"] == 5
+    assert any(h.get("Authorization") == "Bearer fixture-access-key" for h in fake.headers)
+    assert all("fixture-access-key" not in url for url in fake.urls)
 
 
 def test_settings_and_profile_checks():

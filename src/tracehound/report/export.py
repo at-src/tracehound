@@ -268,6 +268,34 @@ def _names(run_block: Mapping[str, Any]) -> dict[str, str]:
             "topic": str(run_block.get("topic") or ""), "event_date": str(run_block.get("event_date") or "")}
 
 
+def news_record_class(row: Mapping[str, Any]) -> str:
+    """Classify a ranked news record using its recorded type and canonical URL."""
+    from tracehound.collect.primary import is_quote_page
+
+    if row.get("type") == "linked_page" or is_quote_page(str(row.get("url") or "")):
+        return "linked page"
+    if row.get("type") == "primary":
+        return "primary document"
+    return "editorial" if row.get("counted") else "linked page"
+
+
+def news_rankings(store: GraphStore, sections: dict[str, Any]) -> None:
+    documents = sections.get("documents", {}).get("rows", [])
+    excluded = sorted(row["id"] for row in documents if row.get("counted") and news_record_class(row) != "editorial")
+    if documents and "reach" in sections:
+        params = {"limit": NO_LIMIT, "excluded": excluded}
+        sections["reach"].update(query="editorial_reach", params=params,
+                                 rows=store.read("editorial_reach", params))
+        sections["reach"]["parts"]["linked_pages"] = {
+            "query": "news_linked_pages", "params": {"excluded": excluded}, "base": "base",
+            "rows": store.read("news_linked_pages", {"excluded": excluded}),
+        }
+    categories = sections.get("ranking", {}).get("parts", {}).get("source_citation_share")
+    if categories:
+        params = {"limit": NO_LIMIT, "excluded": excluded}
+        categories.update(query="news_source_share", params=params, rows=store.read("news_source_share", params))
+
+
 def build_sections(store: GraphStore, run: Mapping[str, Any], ran: Sequence[str], settings: ReportSettings,
                    run_block: Mapping[str, Any]) -> tuple[list[str], dict[str, Any]]:
     """The sections that apply, in ``REPORT_SECTIONS`` order, and their objects (Requirements 6.8, 27.2)."""
@@ -571,6 +599,8 @@ def build_report(store: GraphStore, *, settings: ReportSettings, nouns: Any, rul
     if "documents" in sections:
         sections["documents"]["rows"] = document_rows(sections["documents"]["rows"], settings.summary_words, True)
         sections["documents"]["summary_words"] = int(settings.summary_words)
+    if block.get("domain") == "news":
+        news_rankings(store, sections)
     if "ranking" in sections:
         sections["ranking"]["sensitivity"] = _normal(sensitivity(run))
     if "citation_graph" in sections:

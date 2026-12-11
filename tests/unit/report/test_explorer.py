@@ -40,7 +40,8 @@ def _graph_file(tmp_path):
 
 def _params(name: str) -> dict | None:
     info = {q.name: q for q in list_queries()}[name]
-    values = {"limit": LIMIT, "id": "a1", "from": "c2", "to": "a1"}
+    values = {"limit": LIMIT, "id": "a1", "from": "c2", "to": "a1", "mode": "all",
+              "omit_from": "", "omit_to": "", "omit_kind": "", "source": "beta"}
     if not info.params:
         return None
     return {p: values[p] for p in info.params}
@@ -135,3 +136,18 @@ def test_explorer_page_states_it_needs_serve_and_renders_with_text_content():
 def test_explorer_queries_are_read_queries(name):
     """Every saved explorer query is a read query (Requirements 31.1-31.7)."""
     assert {q.name: q.mode for q in list_queries()}[name] == "read"
+
+def test_excluding_a_direct_edge_keeps_the_longer_route(tmp_path):
+    path = _graph_file(tmp_path)
+    params = dict(id="a1", mode="all", omit_from="c2", omit_to="a1", omit_kind="link")
+    with open_store(path, read_only=True) as store:
+        rows = {r["id"]: r for r in store.read("evidence_paths", params)}
+    assert rows["c2"]["nodes"] == ["a1", "b1", "c1", "c2"]
+    assert rows["c2"]["hops"] == 3
+
+
+def test_source_can_be_an_endpoint_but_cannot_relay(tmp_path):
+    with open_store(_graph_file(tmp_path), read_only=True) as store:
+        rows = store.read("without_intermediary", {"id": "a1", "source": "beta"})
+        assert {r["id"] for r in rows} == {"b1", "c2"}
+        assert all(r["hops"] == 1 for r in rows)
