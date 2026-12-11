@@ -62,6 +62,71 @@ News reach rankings use editorial records as their denominator. The full text re
 
 The [attribution benchmark](tests/fixtures/attribution/README.md) records the scope and limitations of the frozen review cases.
 
+## How tracehound uses Relate
+
+Relate is the only database in tracehound. Every investigation is one Relate store, every number in a report comes from a saved Cypher query over that store, and the same store is opened in three places: the command line, the browser and the agent.
+
+```mermaid
+flowchart LR
+    A[Adapters: news, papers, courts, wiki, files] -->|MERGE rows in batches| RL[(One persistent .rl file<br/>per investigation)]
+    SCH[schema/: constraints, full-text and vector indexes] --> RL
+    RL -->|138 saved .cypher queries| CLI[CLI stages: cite, claims, resolve, rank]
+    RL -->|read-only| EX[export: report.json, graph.json<br/>+ store SHA-256]
+    RL -->|read-only| V[tracehound verify:<br/>hash check, replayed ranking, witness path]
+    EX --> W[Browser: Relate WebAssembly,<br/>in-memory copy of graph.json]
+    W --> EV[Evidence page: saved traversal rerun live]
+    W --> EXP[Cypher explorer]
+    RL -->|relate serve --mcp stdio --read-only| AG[Your agent: read_cypher, get_schema]
+```
+
+### One persistent store per investigation
+
+`runs/<run>/<run>.rl` is a single-file Relate store, opened through the `relate-db` Python client in `graph/relate_store.py`. It is the only module that imports `relate`; everything else goes through `graph/interface.py` and names a query instead of passing Cypher. A single file was chosen so an investigation can be copied, committed and reopened by someone else after the agent session ends: the six shipped investigations in `examples/` are each one `.rl` file. Writes go in batches of 500 rows, one transaction each, so a failed batch rolls back and earlier batches stay. Exports and `verify` open the store read-only.
+
+### Schema and indexes
+
+`graph/queries/schema/` holds 13 statements applied in order: uniqueness constraints for sources, documents, claims, runs, statements and sentences; four full-text indexes over documents, claims, article text and subject sentences; and one vector index over 256-dimension sentence embeddings, used to group sentences into claims.
+
+### Saved Cypher queries
+
+All Cypher lives in `graph/queries/`, one file per query (138 in all), with a header naming what it returns, its parameters and whether it reads or writes. Values always arrive as parameters. The queries use:
+
+| Relate feature | Used for |
+|---|---|
+| `MERGE` (34 queries) | Idempotent writes: the same rows written twice leave the same graph |
+| Quantified path patterns `-[:CITES]->{1,6}` (12) | Upstream, downstream and reach within six citation steps |
+| Filters inside a path pattern | Reach through method or result citations only, and paths that avoid an intermediary |
+| `SHORTEST` (16) | The shortest citation path, and counting each reached document once on dense graphs |
+| `SEARCH` on vector and full-text indexes (6) | Claim grouping and the `search` command |
+| `CALL` subqueries (33) | Counts and bases computed next to the rows they describe |
+| Iterative `SET` updates | PageRank inside the graph, checked against networkx in the tests |
+
+### Reproducible findings
+
+`export` writes the report only from query results and records the store's SHA-256. `tracehound verify <example>` (`report/verify.py`) reopens the store read-only, checks that hash, reruns the saved reach query and compares it row by row with the report, and prints one witness path in citing-to-cited order. The `.github/workflows/reproduce.yml` workflow runs `verify` on every shipped investigation on Ubuntu, Windows and macOS from a clean install.
+
+### Relate in the browser
+
+The report bundles Relate's WebAssembly build (`report/site/vendor/relate/`). A module worker (`worker.js`) opens an in-memory store and loads the run's exported `graph.json` into it. Two pages run on it:
+
+- **Citation evidence** (`evidence.html`, `evidence.js`): pick a document and which citations count, and the page reruns the saved traversal (`evidence_paths`, `without_intermediary`) against the in-memory copy. *Set aside this citation* drops one edge and the reach is recomputed. *Copy evidence link* stores the comparison in the URL, so another reader reruns the same query when they open it.
+- **Cypher explorer** (`explorer.html`): live Cypher over the same in-memory copy, with saved example queries.
+
+`tracehound serve` serves the report on `127.0.0.1`, since the worker needs HTTP.
+
+### Relate for the agent
+
+The agent reads a store through Relate's own MCP server, read-only on stdio:
+
+```sh
+relate serve --mcp stdio --database /ABSOLUTE/PATH/runs/RUN/RUN.rl --read-only
+```
+
+It offers `read_cypher` and `get_schema`; a write is refused. The Power and the skill tell the agent to quote figures from saved queries and to say when a number comes from its own Cypher instead.
+
+### Compact stores
+
+The shipped stores were rewritten with `relate clone`, which keeps every node and relationship and drops the write-ahead history. The Jensen investigation went from 22.5 MB to 0.66 MB. Each report was re-exported afterwards, so its recorded hash matches its store.
 ## What it answers
 
 **Which documents depend on one intermediary?** In the Loper Bright report, select *Skidmore v. Swift & Co.* in Citation evidence. Under **Include**, choose **Without Supreme Court of the United States as intermediary**. Six of the twelve citing rulings still reach Skidmore. Every direct citation survives because the court can still publish either endpoint. Select an excluded ruling to inspect the route it previously used. An agent can replay the same traversal with the following command from the repository root.
