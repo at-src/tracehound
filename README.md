@@ -15,7 +15,7 @@ Find where a claim came from and who repeated it. The relationships that matter:
 ## How it uses Relate
 
 - **Mode:** single file. Each investigation is one persistent `.rl` store.
-- **Why this mode:** a single file can be copied, committed and reopened by someone else after the agent session ends, and `tracehound verify` checks its SHA-256 and replays every reported number from it. The same file is opened by the CLI and by Relate's read-only MCP server for the agent. The browser loads an in-memory WebAssembly copy of the exported graph; the `.rl` file stays the source of truth.
+- **Why this mode:** each investigation is one portable `.rl` file holding the whole citation trail, from the first source to every story or paper that repeated it. Your agent (through Relate's read-only MCP server), the CLI and the browser all trace through that same file, and anyone can open it later to follow the trail themselves.
 - **What the graph models:** `(:Source)-[:PUBLISHED]->(:Document)`, `(:Document)-[:CITES {kind, evidence}]->(:Document)` and `(:Document)-[:CARRIES]->(:Claim)`, plus statements, sentences and runs. Details are in [How tracehound uses Relate](#how-tracehound-uses-relate).
 
 ## Setup and run
