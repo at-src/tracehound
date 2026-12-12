@@ -8,6 +8,19 @@ A claim in forty outlets can rest on one report. A paper can build on a result t
 
 Use the CLI directly or run it through your coding agent. The agent answers pending model requests using its own model. All six saved investigations can be explored locally without credentials. [Agent instructions](power/dev.kiro/INSTRUCTIONS.md)
 
+## Relate mode and stores
+
+Tracehound uses Relate in **single-file** mode. Each investigation is one persistent `.rl` store: new runs write `runs/<run>/<run>.rl`, and the six shipped investigations are in `examples/`:
+
+- `examples/react-papers/react-papers.rl`
+- `examples/transformer-papers/transformer-papers.rl`
+- `examples/transformer-wiki/transformer-wiki.rl`
+- `examples/loper-bright-rulings/loper-bright-rulings.rl`
+- `examples/musk-trump-accounts-full/musk-trump-accounts-full.rl`
+- `examples/jensen-coverage/jensen-coverage.rl`
+
+A single file can be copied, committed and reopened by someone else after the agent session ends, and `tracehound verify` checks its SHA-256 and replays every reported number from it. The browser opens an in-memory WebAssembly copy of the exported graph; the `.rl` file stays the source of truth.
+
 ## Reproduce a finding
 
 From the repository root in an active Python 3.11+ virtual environment, run:
@@ -43,6 +56,23 @@ A successful run writes `runs/harbor-trace/harbor-trace.rl` and `runs/harbor-tra
 ![The ReAct paper on arXiv traced from itself: the papers it relied on and the papers that reached it, with one citing paper selected](docs/images/arxiv-react-hover.png)
 
 *A paper traced from itself: ReAct (arXiv 2210.03629), reached by 30 of 62 papers, 8 of them through citations for method or results.*
+
+![The spread tree: the credited origin, then the stories that cite it level by level](docs/images/spread-tree.jpg)
+
+*The spread tree: from the credited origin to the stories that cite it, level by level.*
+
+![ReAct's claim timeline: the paper's authors and the citing papers over four years](docs/images/react-timeline.jpg)
+
+*The same timeline view for a paper: ReAct and the papers that cite it, by year.*
+
+![The source network: arrows run from the citing source to the cited one](docs/images/source-network.jpg)
+
+*The source network: who cites whom, with primary documents such as irs.gov.*
+
+![Source by source: stories, citations, tone and completeness per outlet](docs/images/source-table.jpg)
+
+*Source by source: counts, tone and how much of each outlet was found.*
+
 ## Inspect citation evidence
 
 From an installed checkout, open a finished investigation and verify its reach finding:
