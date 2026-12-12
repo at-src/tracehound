@@ -8,9 +8,23 @@ A claim in forty outlets can rest on one report. A paper can build on a result t
 
 Use the CLI directly or run it through your coding agent. The agent answers pending model requests using its own model. All six saved investigations can be explored locally without credentials. [Agent instructions](power/dev.kiro/INSTRUCTIONS.md)
 
-## Relate mode and stores
+## Use case
 
-Tracehound uses Relate in **single-file** mode. Each investigation is one persistent `.rl` store: new runs write `runs/<run>/<run>.rl`, and the six shipped investigations are in `examples/`:
+Find where a claim came from and who repeated it. The relationships that matter: an outlet, author or court **publishes** a document, a document **cites** an earlier document (a hyperlink, a reference or an "according to" credit), and a document **carries** a claim. Following those edges upstream gives the earliest source. Following them downstream gives everyone who repeated it, and whether they still reach it when one link or one intermediary is taken away.
+
+## How it uses Relate
+
+- **Mode:** single file. Each investigation is one persistent `.rl` store.
+- **Why this mode:** a single file can be copied, committed and reopened by someone else after the agent session ends, and `tracehound verify` checks its SHA-256 and replays every reported number from it. The same file is opened by the CLI and by Relate's read-only MCP server for the agent. The browser loads an in-memory WebAssembly copy of the exported graph; the `.rl` file stays the source of truth.
+- **What the graph models:** `(:Source)-[:PUBLISHED]->(:Document)`, `(:Document)-[:CITES {kind, evidence}]->(:Document)` and `(:Document)-[:CARRIES]->(:Claim)`, plus statements, sentences and runs. Details are in [How tracehound uses Relate](#how-tracehound-uses-relate).
+
+## Setup and run
+
+Python 3.11 or newer, in a virtual environment, from the repository root. Install the package and `relate-db` as shown in [Reproduce a finding](#reproduce-a-finding), then run `tracehound verify loper-bright-rulings --runs-dir examples` for a first result. The sections below go further.
+
+## Where the data lives
+
+New runs write `runs/<run>/<run>.rl`. The six shipped investigations are in `examples/`:
 
 - `examples/react-papers/react-papers.rl`
 - `examples/transformer-papers/transformer-papers.rl`
@@ -19,7 +33,6 @@ Tracehound uses Relate in **single-file** mode. Each investigation is one persis
 - `examples/musk-trump-accounts-full/musk-trump-accounts-full.rl`
 - `examples/jensen-coverage/jensen-coverage.rl`
 
-A single file can be copied, committed and reopened by someone else after the agent session ends, and `tracehound verify` checks its SHA-256 and replays every reported number from it. The browser opens an in-memory WebAssembly copy of the exported graph; the `.rl` file stays the source of truth.
 
 ## Reproduce a finding
 
